@@ -58,12 +58,33 @@ export const metadata: Metadata = {
     siteName: "Webza",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image-1200x630.png",
+        width: 1200,
+        height: 630,
+        alt: "Webza — Digital Creative Studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Webza — Digital Creative Studio",
     description:
       "Webza creates digital experiences, brands, and technology for ambitious businesses.",
+    images: ["/og-image-1200x630.png"],
+  },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   alternates: {
     canonical: SITE_URL,
