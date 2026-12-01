@@ -52,7 +52,7 @@ function buildHomeJsonLd(projects: Awaited<ReturnType<typeof getPublishedProject
         description: STUDIO.summary,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: orgRef,
-        primaryImageOfPage: `${SITE_URL}/og-image-1200x630.png`,
+        primaryImageOfPage: `${SITE_URL}/link-preview-og-1200x630.png`,
         inLanguage: "en",
         mainEntity: { "@id": `${SITE_URL}/#services-list` },
       },

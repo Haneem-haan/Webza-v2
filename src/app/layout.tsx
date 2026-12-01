@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image-1200x630.png",
+        url: "/link-preview-og-1200x630.png",
         width: 1200,
         height: 630,
         alt: "Webza — Digital Creative Studio",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title: "Webza — Digital Creative Studio",
     description:
       "Webza creates digital experiences, brands, and technology for ambitious businesses.",
-    images: ["/og-image-1200x630.png"],
+    images: ["/link-preview-og-1200x630.png"],
   },
   manifest: "/site.webmanifest",
   icons: {
@@ -122,7 +122,7 @@ const jsonLd = {
         width: 512,
         height: 512,
       },
-      image: `${SITE_URL}/og-image-1200x630.png`,
+      image: `${SITE_URL}/link-preview-og-1200x630.png`,
       email: STUDIO.email,
       telephone: STUDIO.telephone,
       address: postalAddress,
@@ -150,7 +150,7 @@ const jsonLd = {
       description:
         "Digital creative studio specializing in web development, digital marketing strategies, creative design, and e-commerce solutions.",
       url: SITE_URL,
-      image: `${SITE_URL}/og-image-1200x630.png`,
+      image: `${SITE_URL}/link-preview-og-1200x630.png`,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
       telephone: STUDIO.telephone,
       email: STUDIO.email,
