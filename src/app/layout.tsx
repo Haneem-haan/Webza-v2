@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Epilogue } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import "../styles/globals.scss";
 
 const epilogue = Epilogue({
@@ -18,7 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webza.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Webza — Digital Creative Studio",
     template: "%s | Webza",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     "ecommerce",
     "modern websites",
   ],
-  authors: [{ name: "Webza Studio", url: "https://webza.in" }],
+  authors: [{ name: "Webza Studio", url: SITE_URL }],
   creator: "Webza",
   publisher: "Webza",
   robots: {
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     title: "Webza — Digital Creative Studio",
     description:
       "Webza creates digital experiences, brands, and technology for ambitious businesses.",
-    url: "https://webza.in",
+    url: SITE_URL,
     siteName: "Webza",
     locale: "en_US",
     type: "website",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
       "Webza creates digital experiences, brands, and technology for ambitious businesses.",
   },
   alternates: {
-    canonical: "https://webza.in",
+    canonical: SITE_URL,
   },
 };
 
@@ -75,9 +76,9 @@ const jsonLd = {
   name: "Webza",
   description:
     "Digital creative studio specializing in web development, brand identity, and UI/UX design.",
-  url: "https://webza.in",
+  url: SITE_URL,
   telephone: "+91 98765 43210",
-  email: "hello@webza.in",
+  email: CONTACT_EMAIL,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kozhikode",
@@ -102,7 +103,9 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className={`${epilogue.variable} ${epilogue.className}`}>

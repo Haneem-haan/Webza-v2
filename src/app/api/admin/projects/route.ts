@@ -1,16 +1,24 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import {
   deleteProjectImage,
+  InvalidProjectImageError,
   uploadProjectImage,
   validateProjectImage,
 } from "@/lib/cloudinary";
 import { createProject, getManagedProjects } from "@/lib/projects";
 import { validateProjectFields } from "@/lib/project-validation";
+import { enforceAdminRateLimit } from "@/lib/rate-limit";
 
 export async function GET(request: Request) {
   try {
     const access = await requireAdmin(request);
     if (!access.ok) return access.response;
+
+    const rateLimited = enforceAdminRateLimit(request, "admin-projects-read", {
+      actorId: access.userId,
+      max: 60,
+    });
+    if (rateLimited) return rateLimited;
 
     const projects = await getManagedProjects();
     return Response.json({ projects });
@@ -29,6 +37,12 @@ export async function POST(request: Request) {
   try {
     const access = await requireAdmin(request);
     if (!access.ok) return access.response;
+
+    const rateLimited = enforceAdminRateLimit(request, "admin-projects-write", {
+      actorId: access.userId,
+      max: 30,
+    });
+    if (rateLimited) return rateLimited;
 
     const formData = await request.formData();
     const validation = validateProjectFields(formData);
@@ -51,6 +65,10 @@ export async function POST(request: Request) {
     const project = await createProject(validation.fields, uploadedImage);
     return Response.json({ project }, { status: 201 });
   } catch (error) {
+    if (error instanceof InvalidProjectImageError) {
+      return Response.json({ error: error.message }, { status: 400 });
+    }
+
     if (uploadedPublicId) {
       try {
         await deleteProjectImage(uploadedPublicId);

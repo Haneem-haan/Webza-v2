@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft } from "@/components/ui/Icons";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -63,7 +64,8 @@ export default function PrivacyPolicy() {
           3. Contact Us
         </h2>
         <p>
-          If you have questions about this Privacy Policy, please email us at hello@webza.in.
+          If you have questions about this Privacy Policy, please email us at{" "}
+          {CONTACT_EMAIL}.
         </p>
       </section>
     </div>

@@ -4,6 +4,7 @@ import ContactModalProvider from "@/components/layout/ContactModalProvider";
 import CTA from "@/components/CTA/CTA";
 import Footer from "@/components/Footer/Footer";
 import WorkGallery from "@/components/Work/WorkGallery";
+import { SITE_URL } from "@/lib/site";
 import styles from "./work.module.scss";
 
 export const metadata: Metadata = {
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
   description:
     "Explore selected branding, web design, development, and digital experiences by Webza.",
   alternates: {
-    canonical: "https://webza.in/work",
+    canonical: `${SITE_URL}/work`,
   },
   openGraph: {
     title: "Selected Work | Webza",
     description:
       "Explore selected branding, web design, development, and digital experiences by Webza.",
-    url: "https://webza.in/work",
+    url: `${SITE_URL}/work`,
   },
 };
 

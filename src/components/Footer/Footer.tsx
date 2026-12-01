@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "@/components/ui/Icons";
+import { CONTACT_EMAIL } from "@/lib/site";
 import styles from "./Footer.module.scss";
 
 const links = [
@@ -168,7 +169,7 @@ export default function Footer() {
           >
             <h3>Contact</h3>
 
-            <a href="mailto:hello@webza.in">hello@webza.in</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 
             <a href="tel:+919876543210">+91 98765 43210</a>
 

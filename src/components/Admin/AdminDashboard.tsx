@@ -5,25 +5,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import type { ManagedProject } from "@/types/project";
+import AdminManagersPanel from "./AdminManagersPanel";
+import AdminSecurityPanel from "./AdminSecurityPanel";
+import type {
+  ManagedAdminUser,
+  ProjectsResponse,
+  UsersResponse,
+} from "./types";
 import styles from "./AdminDashboard.module.scss";
 
-interface AdminUser {
-  id: string;
-  name: string;
-  email: string;
-}
-
-interface ProjectsResponse {
-  projects?: ManagedProject[];
-  error?: string;
-  warning?: string;
-  deleted?: boolean;
-}
+type DashboardTab = "projects" | "admins" | "security";
 
 export default function AdminDashboard() {
-  const { data: session, isPending: isSessionPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending: isSessionPending,
+    refetch: refetchSession,
+  } = authClient.useSession();
+  const [activeTab, setActiveTab] = useState<DashboardTab>("projects");
   const [projects, setProjects] = useState<ManagedProject[]>([]);
-  const [admins, setAdmins] = useState<AdminUser[]>([]);
+  const [users, setUsers] = useState<ManagedAdminUser[]>([]);
   const [editingProject, setEditingProject] =
     useState<ManagedProject | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -31,13 +32,18 @@ export default function AdminDashboard() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
+  const [useBackupCode, setUseBackupCode] = useState(false);
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
   const fetchDashboard = useCallback(async () => {
-    const [projectResponse, adminResponse] = await Promise.all([
+    const [projectResponse, usersResponse] = await Promise.all([
       fetch("/api/admin/projects", { cache: "no-store" }),
-      authClient.admin.listUsers({ query: { limit: 100 } }),
+      fetch("/api/admin/users", { cache: "no-store" }),
     ]);
+
     const projectResult: ProjectsResponse = await projectResponse.json();
+    const usersResult: UsersResponse = await usersResponse.json();
 
     if (!projectResponse.ok || !Array.isArray(projectResult.projects)) {
       throw new Error(
@@ -45,18 +51,15 @@ export default function AdminDashboard() {
       );
     }
 
-    if (adminResponse.error) {
+    if (!usersResponse.ok || !Array.isArray(usersResult.users)) {
       throw new Error(
-        adminResponse.error.message ??
-          "Administrator accounts could not be loaded."
+        usersResult.error ?? "Administrator accounts could not be loaded."
       );
     }
 
     return {
       projects: projectResult.projects,
-      admins: (adminResponse.data?.users ?? []).filter(
-        (user) => user.role === "admin"
-      ),
+      users: usersResult.users,
     };
   }, []);
 
@@ -65,7 +68,7 @@ export default function AdminDashboard() {
       const dashboard = await fetchDashboard();
       setError("");
       setProjects(dashboard.projects);
-      setAdmins(dashboard.admins);
+      setUsers(dashboard.users);
     } catch (loadError) {
       setError(
         loadError instanceof Error
@@ -77,8 +80,13 @@ export default function AdminDashboard() {
     }
   }, [fetchDashboard]);
 
+  const refreshAll = useCallback(async () => {
+    setIsLoading(true);
+    await Promise.all([loadDashboard(), refetchSession()]);
+  }, [loadDashboard, refetchSession]);
+
   useEffect(() => {
-    if (session?.user.role !== "admin") {
+    if (session?.user.role !== "admin" || session.user.banned) {
       return;
     }
 
@@ -89,7 +97,7 @@ export default function AdminDashboard() {
         if (active) {
           setError("");
           setProjects(dashboard.projects);
-          setAdmins(dashboard.admins);
+          setUsers(dashboard.users);
         }
       } catch (loadError) {
         if (active) {
@@ -110,12 +118,14 @@ export default function AdminDashboard() {
     return () => {
       active = false;
     };
-  }, [fetchDashboard, session?.user.id, session?.user.role]);
+  }, [fetchDashboard, session?.user.banned, session?.user.id, session?.user.role]);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoginError("");
+    setIsSigningIn(true);
     const formData = new FormData(event.currentTarget);
+
     try {
       const result = await authClient.signIn.email({
         email: String(formData.get("email") ?? ""),
@@ -124,11 +134,54 @@ export default function AdminDashboard() {
 
       if (result.error) {
         setLoginError(result.error.message ?? "Sign-in failed.");
+        return;
+      }
+
+      const data = result.data as { twoFactorRedirect?: boolean } | null;
+      if (data?.twoFactorRedirect) {
+        setNeedsTwoFactor(true);
+        setUseBackupCode(false);
       }
     } catch (signInError) {
       setLoginError(
         signInError instanceof Error ? signInError.message : "Sign-in failed."
       );
+    } finally {
+      setIsSigningIn(false);
+    }
+  }
+
+  async function handleTwoFactorVerify(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoginError("");
+    setIsSigningIn(true);
+    const formData = new FormData(event.currentTarget);
+    const code = String(formData.get("code") ?? "").trim();
+    const trustDevice = formData.get("trustDevice") === "on";
+
+    try {
+      const result = useBackupCode
+        ? await authClient.twoFactor.verifyBackupCode({ code, trustDevice })
+        : await authClient.twoFactor.verifyTotp({ code, trustDevice });
+
+      if (result.error) {
+        setLoginError(
+          result.error.message ?? "Two-factor verification failed."
+        );
+        return;
+      }
+
+      setNeedsTwoFactor(false);
+      setUseBackupCode(false);
+      await refetchSession();
+    } catch (verifyError) {
+      setLoginError(
+        verifyError instanceof Error
+          ? verifyError.message
+          : "Two-factor verification failed."
+      );
+    } finally {
+      setIsSigningIn(false);
     }
   }
 
@@ -209,46 +262,15 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleAdminCreate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    setError("");
-    setMessage("");
-
-    try {
-      const result = await authClient.admin.createUser({
-        name: String(formData.get("name") ?? ""),
-        email: String(formData.get("email") ?? ""),
-        password: String(formData.get("password") ?? ""),
-        role: "admin",
-      });
-
-      if (result.error) {
-        setError(result.error.message ?? "The administrator could not be created.");
-        return;
-      }
-
-      form.reset();
-      setMessage("Administrator account created.");
-      setIsLoading(true);
-      await loadDashboard();
-    } catch (createError) {
-      setError(
-        createError instanceof Error
-          ? createError.message
-          : "The administrator could not be created."
-      );
-    }
-  }
-
   async function handleSignOut() {
     try {
       await authClient.signOut();
       setProjects([]);
-      setAdmins([]);
+      setUsers([]);
       setMessage("");
       setError("");
+      setNeedsTwoFactor(false);
+      setUseBackupCode(false);
     } catch (signOutError) {
       setError(
         signOutError instanceof Error
@@ -275,39 +297,113 @@ export default function AdminDashboard() {
           <Link className={styles.brand} href="/">
             WEBZA<span>.</span>
           </Link>
-          <p className={styles.eyebrow}>SECURE WORKSPACE</p>
-          <h1 id="admin-title">Administrator sign in</h1>
-          <p className={styles.intro}>
-            Sign in with an account created by a Webza administrator.
+          <p className={styles.eyebrow}>
+            {needsTwoFactor ? "TWO-FACTOR VERIFICATION" : "SECURE WORKSPACE"}
           </p>
-          <form className={styles.form} onSubmit={handleLogin}>
-            <label>
-              Email
-              <input
-                autoComplete="username"
-                name="email"
-                type="email"
-                required
-              />
-            </label>
-            <label>
-              Password
-              <input
-                autoComplete="current-password"
-                name="password"
-                type="password"
-                required
-              />
-            </label>
-            {loginError && (
-              <p className={styles.error} role="alert">
-                {loginError}
+          <h1 id="admin-title">
+            {needsTwoFactor ? "Verify your identity" : "Administrator sign in"}
+          </h1>
+
+          {!needsTwoFactor ? (
+            <>
+              <p className={styles.intro}>
+                Sign in with an account created by a Webza administrator.
               </p>
-            )}
-            <button className={styles.primaryButton} type="submit">
-              Sign in
-            </button>
-          </form>
+              <form className={styles.form} onSubmit={handleLogin}>
+                <label>
+                  Email
+                  <input
+                    autoComplete="username"
+                    name="email"
+                    required
+                    type="email"
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    autoComplete="current-password"
+                    name="password"
+                    required
+                    type="password"
+                  />
+                </label>
+                {loginError && (
+                  <p className={styles.error} role="alert">
+                    {loginError}
+                  </p>
+                )}
+                <button
+                  className={styles.primaryButton}
+                  disabled={isSigningIn}
+                  type="submit"
+                >
+                  {isSigningIn ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <p className={styles.intro}>
+                {useBackupCode
+                  ? "Enter one of your saved recovery backup codes."
+                  : "Enter the 6-digit code from your authenticator app."}
+              </p>
+              <form className={styles.form} onSubmit={handleTwoFactorVerify}>
+                <label>
+                  {useBackupCode ? "Backup code" : "Authentication code"}
+                  <input
+                    autoComplete="one-time-code"
+                    inputMode={useBackupCode ? "text" : "numeric"}
+                    maxLength={24}
+                    name="code"
+                    placeholder={useBackupCode ? "xxxx-xxxx" : "123456"}
+                    required
+                  />
+                </label>
+                <label className={styles.checkboxRow}>
+                  <input name="trustDevice" type="checkbox" />
+                  <span>Trust this device for 30 days</span>
+                </label>
+                {loginError && (
+                  <p className={styles.error} role="alert">
+                    {loginError}
+                  </p>
+                )}
+                <button
+                  className={styles.primaryButton}
+                  disabled={isSigningIn}
+                  type="submit"
+                >
+                  {isSigningIn ? "Verifying..." : "Verify & continue"}
+                </button>
+                <div className={styles.formActions}>
+                  <button
+                    className={styles.secondaryButton}
+                    onClick={() => {
+                      setLoginError("");
+                      setUseBackupCode((prev) => !prev);
+                    }}
+                    type="button"
+                  >
+                    {useBackupCode ? "Use authenticator code" : "Use backup code"}
+                  </button>
+                  <button
+                    className={styles.secondaryButton}
+                    onClick={() => {
+                      setLoginError("");
+                      setNeedsTwoFactor(false);
+                      setUseBackupCode(false);
+                    }}
+                    type="button"
+                  >
+                    Back
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
+
           <Link className={styles.backLink} href="/">
             Back to Webza
           </Link>
@@ -316,12 +412,16 @@ export default function AdminDashboard() {
     );
   }
 
-  if (session.user.role !== "admin") {
+  if (session.user.role !== "admin" || session.user.banned) {
     return (
       <main className={styles.page}>
         <section className={styles.loginCard}>
           <p className={styles.eyebrow}>ACCESS DENIED</p>
-          <h1>Administrator access required</h1>
+          <h1>
+            {session.user.banned
+              ? "Account suspended"
+              : "Administrator access required"}
+          </h1>
           <button
             className={styles.secondaryButton}
             onClick={() => void handleSignOut()}
@@ -334,6 +434,11 @@ export default function AdminDashboard() {
     );
   }
 
+  const currentManagedUser = users.find((u) => u.id === session.user.id);
+  const twoFactorEnabled =
+    currentManagedUser?.twoFactorEnabled ??
+    Boolean((session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled);
+
   return (
     <main className={styles.page}>
       <div className={styles.dashboard}>
@@ -343,7 +448,7 @@ export default function AdminDashboard() {
               WEBZA<span>.</span>
             </Link>
             <p className={styles.eyebrow}>PORTFOLIO CONTROL ROOM</p>
-            <h1>Manage your work</h1>
+            <h1>Manage Webza</h1>
           </div>
           <div className={styles.account}>
             <span>{session.user.email}</span>
@@ -357,286 +462,307 @@ export default function AdminDashboard() {
           </div>
         </header>
 
+        <nav className={styles.tabNav} aria-label="Dashboard sections">
+          <button
+            className={
+              activeTab === "projects" ? styles.tabActive : styles.tabButton
+            }
+            onClick={() => {
+              setActiveTab("projects");
+              setError("");
+              setMessage("");
+            }}
+            type="button"
+          >
+            Projects ({projects.length})
+          </button>
+          <button
+            className={
+              activeTab === "admins" ? styles.tabActive : styles.tabButton
+            }
+            onClick={() => {
+              setActiveTab("admins");
+              setError("");
+              setMessage("");
+            }}
+            type="button"
+          >
+            Administrators ({users.length})
+          </button>
+          <button
+            className={
+              activeTab === "security" ? styles.tabActive : styles.tabButton
+            }
+            onClick={() => {
+              setActiveTab("security");
+              setError("");
+              setMessage("");
+            }}
+            type="button"
+          >
+            Account &amp; Security {twoFactorEnabled ? "• 2FA" : ""}
+          </button>
+        </nav>
+
         {(error || message) && (
           <p className={error ? styles.error : styles.notice} role="status">
             {error || message}
           </p>
         )}
 
-        <div className={styles.managementGrid}>
-          <section className={styles.panel} aria-labelledby="project-form-title">
-            <div className={styles.panelHeading}>
-              <p className={styles.eyebrow}>
-                {editingProject ? "EDIT PROJECT" : "NEW PROJECT"}
-              </p>
-              <h2 id="project-form-title">
-                {editingProject ? "Update project" : "Upload a project"}
-              </h2>
-            </div>
-            <form
-              key={editingProject?.id ?? "new-project"}
-              className={styles.form}
-              onSubmit={handleProjectSave}
-            >
-              <label>
-                Project name
-                <input
-                  autoComplete="off"
-                  defaultValue={editingProject?.title ?? ""}
-                  maxLength={120}
-                  name="title"
-                  required
-                />
-              </label>
-              <label>
-                Categories
-                <input
-                  defaultValue={editingProject?.categories.join(", ") ?? ""}
-                  maxLength={512}
-                  name="categories"
-                  placeholder="Branding, Web Design"
-                  required
-                />
-                <span className={styles.hint}>
-                  Separate categories with commas.
-                </span>
-              </label>
-              <div className={styles.inlineFields}>
-                <label>
-                  Client / Company
-                  <input
-                    autoComplete="off"
-                    defaultValue={editingProject?.client ?? ""}
-                    maxLength={255}
-                    name="client"
-                    placeholder="e.g. Thekha Coffee"
-                  />
-                </label>
-                <label>
-                  Year
-                  <input
-                    autoComplete="off"
-                    defaultValue={
-                      editingProject?.year ?? new Date().getFullYear().toString()
-                    }
-                    maxLength={30}
-                    name="year"
-                    placeholder="2026"
-                  />
-                </label>
+        {activeTab === "projects" && (
+          <>
+            <section className={styles.panel} aria-labelledby="project-form-title">
+              <div className={styles.panelHeading}>
+                <p className={styles.eyebrow}>
+                  {editingProject ? "EDIT PROJECT" : "NEW PROJECT"}
+                </p>
+                <h2 id="project-form-title">
+                  {editingProject ? "Update project" : "Upload a project"}
+                </h2>
               </div>
-              <label>
-                Live Website URL (optional)
-                <input
-                  autoComplete="off"
-                  defaultValue={editingProject?.liveUrl ?? ""}
-                  maxLength={512}
-                  name="liveUrl"
-                  placeholder="https://example.com"
-                  type="url"
-                />
-              </label>
-              <label>
-                Short description
-                <textarea
-                  defaultValue={editingProject?.description ?? ""}
-                  maxLength={500}
-                  name="description"
-                  rows={3}
-                />
-              </label>
-              {!editingProject && (
+              <form
+                key={editingProject?.id ?? "new-project"}
+                className={styles.form}
+                onSubmit={handleProjectSave}
+              >
                 <label>
-                  Cover image
+                  Project name
                   <input
-                    accept="image/jpeg,image/png,image/webp"
-                    name="image"
+                    autoComplete="off"
+                    defaultValue={editingProject?.title ?? ""}
+                    maxLength={120}
+                    name="title"
                     required
-                    type="file"
+                  />
+                </label>
+                <label>
+                  Categories
+                  <input
+                    defaultValue={editingProject?.categories.join(", ") ?? ""}
+                    maxLength={512}
+                    name="categories"
+                    placeholder="Branding, Web Design"
+                    required
                   />
                   <span className={styles.hint}>
-                    JPEG, PNG, or WebP; maximum 10 MB.
+                    Separate categories with commas.
                   </span>
                 </label>
-              )}
-              {editingProject && (
-                <p className={styles.hint}>
-                  The current cover image is kept. Delete and recreate the
-                  project to replace it.
-                </p>
-              )}
-              <div className={styles.inlineFields}>
+                <div className={styles.inlineFields}>
+                  <label>
+                    Client / Company
+                    <input
+                      autoComplete="off"
+                      defaultValue={editingProject?.client ?? ""}
+                      maxLength={255}
+                      name="client"
+                      placeholder="e.g. Thekha Coffee"
+                    />
+                  </label>
+                  <label>
+                    Year
+                    <input
+                      autoComplete="off"
+                      defaultValue={
+                        editingProject?.year ??
+                        new Date().getFullYear().toString()
+                      }
+                      maxLength={30}
+                      name="year"
+                      placeholder="2026"
+                    />
+                  </label>
+                </div>
                 <label>
-                  Visibility
-                  <select
-                    defaultValue={
-                      editingProject
-                        ? editingProject.isPublished
-                          ? "true"
-                          : "false"
-                        : "true"
-                    }
-                    name="isPublished"
-                  >
-                    <option value="true">Published</option>
-                    <option value="false">Draft</option>
-                  </select>
-                </label>
-                <label>
-                  Display order
+                  Live Website URL (optional)
                   <input
-                    defaultValue={editingProject?.sortOrder ?? 0}
-                    max={10000}
-                    min={0}
-                    name="sortOrder"
-                    type="number"
+                    autoComplete="off"
+                    defaultValue={editingProject?.liveUrl ?? ""}
+                    maxLength={512}
+                    name="liveUrl"
+                    placeholder="https://example.com"
+                    type="url"
                   />
                 </label>
-              </div>
-              <div className={styles.formActions}>
-                <button
-                  className={styles.primaryButton}
-                  disabled={isSaving}
-                  type="submit"
-                >
-                  {isSaving
-                    ? "Saving..."
-                    : editingProject
-                      ? "Save changes"
-                      : "Upload project"}
-                </button>
-                {editingProject && (
-                  <button
-                    className={styles.secondaryButton}
-                    onClick={() => setEditingProject(null)}
-                    type="button"
-                  >
-                    Cancel
-                  </button>
-                )}
-              </div>
-            </form>
-          </section>
-
-          <section className={styles.panel} aria-labelledby="admins-title">
-            <div className={styles.panelHeading}>
-              <p className={styles.eyebrow}>TEAM ACCESS</p>
-              <h2 id="admins-title">Add an administrator</h2>
-            </div>
-            <p className={styles.intro}>
-              New administrators can sign in and manage projects and accounts.
-            </p>
-            <form className={styles.form} onSubmit={handleAdminCreate}>
-              <label>
-                Name
-                <input autoComplete="name" name="name" required />
-              </label>
-              <label>
-                Email
-                <input
-                  autoComplete="email"
-                  name="email"
-                  required
-                  type="email"
-                />
-              </label>
-              <label>
-                Temporary password
-                <input
-                  autoComplete="new-password"
-                  minLength={12}
-                  name="password"
-                  required
-                  type="password"
-                />
-                <span className={styles.hint}>
-                  Use at least 12 characters and share it securely.
-                </span>
-              </label>
-              <button className={styles.primaryButton} type="submit">
-                Create administrator
-              </button>
-            </form>
-            <div className={styles.adminList}>
-              <h3>Administrators ({admins.length})</h3>
-              {admins.map((admin) => (
-                <p key={admin.id}>
-                  <span>{admin.name}</span>
-                  <span>{admin.email}</span>
-                </p>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <section className={styles.projectList} aria-labelledby="projects-title">
-          <div className={styles.listHeading}>
-            <div>
-              <p className={styles.eyebrow}>PORTFOLIO</p>
-              <h2 id="projects-title">Projects ({projects.length})</h2>
-            </div>
-            <button
-              className={styles.secondaryButton}
-              disabled={isLoading}
-              onClick={() => {
-                setIsLoading(true);
-                void loadDashboard();
-              }}
-              type="button"
-            >
-              {isLoading ? "Refreshing..." : "Refresh"}
-            </button>
-          </div>
-          {projects.length === 0 ? (
-            <p className={styles.emptyState}>
-              {isLoading ? "Loading projects..." : "No projects uploaded yet."}
-            </p>
-          ) : (
-            <div className={styles.projectListGrid}>
-              {projects.map((project) => (
-                <article className={styles.projectCard} key={project.id}>
-                  <div className={styles.projectImage}>
-                    <Image
-                      alt=""
-                      fill
-                      sizes="(max-width: 700px) 40vw, 180px"
-                      src={project.image}
+                <label>
+                  Short description
+                  <textarea
+                    defaultValue={editingProject?.description ?? ""}
+                    maxLength={500}
+                    name="description"
+                    rows={3}
+                  />
+                </label>
+                {!editingProject && (
+                  <label>
+                    Cover image
+                    <input
+                      accept="image/jpeg,image/png,image/webp"
+                      name="image"
+                      required
+                      type="file"
                     />
-                  </div>
-                  <div className={styles.projectInfo}>
-                    <span
-                      className={
-                        project.isPublished
-                          ? styles.published
-                          : styles.draft
-                      }
-                    >
-                      {project.isPublished ? "Published" : "Draft"}
+                    <span className={styles.hint}>
+                      JPEG, PNG, or WebP; maximum 10 MB.
                     </span>
-                    <h3>{project.title}</h3>
-                    <p>{project.category}</p>
-                  </div>
-                  <div className={styles.projectActions}>
+                  </label>
+                )}
+                {editingProject && (
+                  <p className={styles.hint}>
+                    The current cover image is kept. Delete and recreate the
+                    project to replace it.
+                  </p>
+                )}
+                <div className={styles.inlineFields}>
+                  <label>
+                    Visibility
+                    <select
+                      defaultValue={
+                        editingProject
+                          ? editingProject.isPublished
+                            ? "true"
+                            : "false"
+                          : "true"
+                      }
+                      name="isPublished"
+                    >
+                      <option value="true">Published</option>
+                      <option value="false">Draft</option>
+                    </select>
+                  </label>
+                  <label>
+                    Display order
+                    <input
+                      defaultValue={editingProject?.sortOrder ?? 0}
+                      max={10000}
+                      min={0}
+                      name="sortOrder"
+                      type="number"
+                    />
+                  </label>
+                </div>
+                <div className={styles.formActions}>
+                  <button
+                    className={styles.primaryButton}
+                    disabled={isSaving}
+                    type="submit"
+                  >
+                    {isSaving
+                      ? "Saving..."
+                      : editingProject
+                        ? "Save changes"
+                        : "Upload project"}
+                  </button>
+                  {editingProject && (
                     <button
                       className={styles.secondaryButton}
-                      onClick={() => setEditingProject(project)}
+                      onClick={() => setEditingProject(null)}
                       type="button"
                     >
-                      Edit
+                      Cancel
                     </button>
-                    <button
-                      className={styles.secondaryButton}
-                      onClick={() => void handleProjectDelete(project)}
-                      type="button"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
+                  )}
+                </div>
+              </form>
+            </section>
+
+            <section
+              className={styles.projectList}
+              aria-labelledby="projects-title"
+            >
+              <div className={styles.listHeading}>
+                <div>
+                  <p className={styles.eyebrow}>PORTFOLIO</p>
+                  <h2 id="projects-title">Projects ({projects.length})</h2>
+                </div>
+                <button
+                  className={styles.secondaryButton}
+                  disabled={isLoading}
+                  onClick={() => {
+                    setIsLoading(true);
+                    void loadDashboard();
+                  }}
+                  type="button"
+                >
+                  {isLoading ? "Refreshing..." : "Refresh"}
+                </button>
+              </div>
+              {projects.length === 0 ? (
+                <p className={styles.emptyState}>
+                  {isLoading
+                    ? "Loading projects..."
+                    : "No projects uploaded yet."}
+                </p>
+              ) : (
+                <div className={styles.projectListGrid}>
+                  {projects.map((project) => (
+                    <article className={styles.projectCard} key={project.id}>
+                      <div className={styles.projectImage}>
+                        <Image
+                          alt=""
+                          fill
+                          sizes="(max-width: 700px) 40vw, 180px"
+                          src={project.image}
+                        />
+                      </div>
+                      <div className={styles.projectInfo}>
+                        <span
+                          className={
+                            project.isPublished
+                              ? styles.published
+                              : styles.draft
+                          }
+                        >
+                          {project.isPublished ? "Published" : "Draft"}
+                        </span>
+                        <h3>{project.title}</h3>
+                        <p>{project.category}</p>
+                      </div>
+                      <div className={styles.projectActions}>
+                        <button
+                          className={styles.secondaryButton}
+                          onClick={() => setEditingProject(project)}
+                          type="button"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className={styles.secondaryButton}
+                          onClick={() => void handleProjectDelete(project)}
+                          type="button"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+
+        {activeTab === "admins" && (
+          <AdminManagersPanel
+            currentUserId={session.user.id}
+            isLoading={isLoading}
+            onError={setError}
+            onNotice={setMessage}
+            onRefresh={refreshAll}
+            users={users}
+          />
+        )}
+
+        {activeTab === "security" && (
+          <AdminSecurityPanel
+            onError={setError}
+            onNotice={setMessage}
+            onRefresh={refreshAll}
+            twoFactorEnabled={twoFactorEnabled}
+            userEmail={session.user.email}
+          />
+        )}
       </div>
     </main>
   );

@@ -8,6 +8,7 @@ import AboutManifesto from "@/components/AboutPage/AboutManifesto";
 import AboutPhilosophy from "@/components/AboutPage/AboutPhilosophy";
 import FoundersSection from "@/components/AboutPage/FoundersSection";
 import AboutDualCTA from "@/components/AboutPage/AboutDualCTA";
+import { SITE_URL } from "@/lib/site";
 import styles from "@/components/AboutPage/AboutPage.module.scss";
 
 export const metadata: Metadata = {
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
   description:
     "Discover Webza's creative philosophy, technical vision, and meet the three co-founders behind our high-performance digital experiences and brand solutions.",
   alternates: {
-    canonical: "https://webza.in/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: "About Us — The Webza Way of Crafting | Webza",
     description:
       "Discover Webza's creative philosophy, technical vision, and meet the three co-founders behind our high-performance digital experiences and brand solutions.",
-    url: "https://webza.in/about",
+    url: `${SITE_URL}/about`,
   },
 };
 

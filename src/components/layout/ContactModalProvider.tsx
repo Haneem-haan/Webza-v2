@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import { CONTACT_EMAIL } from "@/lib/site";
 import styles from "./ContactModal.module.scss";
 
 const ContactModalContext = createContext<(() => void) | null>(null);
@@ -96,7 +97,7 @@ export default function ContactModalProvider({
       `Company Name: ${company}\nEmail: ${email}\nPhone Number: ${phone}`
     );
 
-    window.location.href = `mailto:hello@webza.in?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
   };
 
@@ -184,7 +185,7 @@ export default function ContactModalProvider({
               <p>
                 Your email app should open with your inquiry details. Send the
                 message there to complete your request. If it didn&apos;t open,
-                email us at <a href="mailto:hello@webza.in">hello@webza.in</a>.
+                email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
               <button
                 type="button"

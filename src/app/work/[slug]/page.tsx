@@ -8,6 +8,8 @@ import CTA from "@/components/CTA/CTA";
 import Footer from "@/components/Footer/Footer";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 import { getPublishedProjectBySlug } from "@/lib/projects";
+import { sanitizeExternalHttpUrl } from "@/lib/project-validation";
+import { SITE_URL } from "@/lib/site";
 import styles from "./project.module.scss";
 
 interface PageProps {
@@ -34,14 +36,14 @@ export async function generateMetadata({
       project.description ||
       `Explore the ${project.title} design and development case study by Webza.`,
     alternates: {
-      canonical: `https://webza.in/work/${project.slug}`,
+      canonical: `${SITE_URL}/work/${project.slug}`,
     },
     openGraph: {
       title: `${project.title} — Case Study | Webza`,
       description:
         project.description ||
         `Explore the ${project.title} design and development case study by Webza.`,
-      url: `https://webza.in/work/${project.slug}`,
+      url: `${SITE_URL}/work/${project.slug}`,
       images: [
         {
           url: project.image,
@@ -63,6 +65,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   }
 
   const { project, nextProject } = data;
+  const safeLiveUrl = sanitizeExternalHttpUrl(project.liveUrl);
   const galleryImages =
     project.gallery && project.gallery.length > 0
       ? project.gallery
@@ -105,10 +108,10 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </div>
 
             {/* External Live Link button if available */}
-            {project.liveUrl && (
+            {safeLiveUrl && (
               <div className={styles.heroActions}>
                 <a
-                  href={project.liveUrl}
+                  href={safeLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.liveSiteButton}
@@ -292,9 +295,9 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     <ArrowLeft size={14} strokeWidth={2} />
                     <span>Back to all works</span>
                   </Link>
-                  {project.liveUrl && (
+                  {safeLiveUrl && (
                     <a
-                      href={project.liveUrl}
+                      href={safeLiveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.liveSiteLink}

@@ -9,6 +9,25 @@ export interface ProjectFields {
   liveUrl?: string;
 }
 
+/**
+ * Accepts only http:// and https:// URLs so stored links cannot execute javascript: or data: URIs.
+ */
+export function sanitizeExternalHttpUrl(rawUrl?: string | null): string | undefined {
+  if (!rawUrl) return undefined;
+  const trimmed = rawUrl.trim().slice(0, 512);
+  if (!trimmed) return undefined;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return undefined;
+    }
+    return parsed.toString();
+  } catch {
+    return undefined;
+  }
+}
+
 export function validateProjectFields(
   formData: FormData
 ): { fields: ProjectFields } | { error: string } {
@@ -75,8 +94,19 @@ export function validateProjectFields(
     typeof clientValue === "string" ? clientValue.trim().slice(0, 255) : undefined;
   const year =
     typeof yearValue === "string" ? yearValue.trim().slice(0, 30) : undefined;
-  const liveUrl =
-    typeof liveUrlValue === "string" ? liveUrlValue.trim().slice(0, 512) : undefined;
+  const rawLiveUrl =
+    typeof liveUrlValue === "string" ? liveUrlValue.trim() : "";
+
+  if (rawLiveUrl.length > 512) {
+    return { error: "Live website URL must be 512 characters or fewer." };
+  }
+
+  const liveUrl = sanitizeExternalHttpUrl(rawLiveUrl);
+  if (rawLiveUrl && !liveUrl) {
+    return {
+      error: "Live website URL must start with http:// or https://.",
+    };
+  }
 
   return {
     fields: {

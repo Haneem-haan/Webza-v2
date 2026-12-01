@@ -4,7 +4,10 @@ import { randomUUID } from "node:crypto";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import type { ManagedProject, Project } from "@/types/project";
 import { getMysqlPool } from "@/lib/mysql";
-import type { ProjectFields } from "@/lib/project-validation";
+import {
+  sanitizeExternalHttpUrl,
+  type ProjectFields,
+} from "@/lib/project-validation";
 
 interface ProjectRow extends RowDataPacket {
   id: string;
@@ -89,7 +92,7 @@ function toProject(row: ProjectRow): Project {
       : row.created_at
         ? new Date(row.created_at).getFullYear().toString()
         : "2026",
-    liveUrl: row.live_url?.trim() || undefined,
+    liveUrl: sanitizeExternalHttpUrl(row.live_url),
     deliverables: categories.length > 0 ? categories : ["Design & Development"],
     gallery: gallery.length > 0 ? gallery : [row.image_url],
   };
