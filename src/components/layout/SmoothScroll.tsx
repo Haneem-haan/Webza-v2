@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 export default function SmoothScroll({
   children,
@@ -11,45 +11,30 @@ export default function SmoothScroll({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isFinePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !isFinePointer) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.8,
-    });
+    let cancelled = false;
+    let rafId = 0;
+    let lenisInstance: Lenis | null = null;
 
-    lenisRef.current = lenis;
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-
-    rafId = requestAnimationFrame(raf);
-
-    // Smooth scroll for internal hash links with navbar offset
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest("a");
-      if (!anchor) return;
+      if (!anchor || !lenisInstance) return;
 
       const href = anchor.getAttribute("href");
       if (href && href.startsWith("#") && href.length > 1) {
         const targetElement = document.querySelector(href);
         if (targetElement) {
           e.preventDefault();
-          lenis.scrollTo(targetElement as HTMLElement, {
+          lenisInstance.scrollTo(targetElement as HTMLElement, {
             offset: 0,
             duration: 1.2,
           });
@@ -57,12 +42,55 @@ export default function SmoothScroll({
       }
     };
 
-    document.addEventListener("click", handleAnchorClick);
+    const initLenis = async () => {
+      const { default: LenisCtor } = await import("lenis");
+      if (cancelled) return;
+
+      const lenis = new LenisCtor({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.8,
+      });
+
+      lenisInstance = lenis;
+      lenisRef.current = lenis;
+
+      const raf = (time: number) => {
+        if (cancelled) return;
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+
+      rafId = requestAnimationFrame(raf);
+      document.addEventListener("click", handleAnchorClick);
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    let idleId = 0;
+    let timerId = 0;
+    if (typeof win.requestIdleCallback === "function") {
+      idleId = win.requestIdleCallback(() => void initLenis(), {
+        timeout: 1200,
+      });
+    } else {
+      timerId = window.setTimeout(() => void initLenis(), 400);
+    }
 
     return () => {
+      cancelled = true;
+      if (idleId) win.cancelIdleCallback?.(idleId);
+      if (timerId) window.clearTimeout(timerId);
       document.removeEventListener("click", handleAnchorClick);
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
+      if (rafId) cancelAnimationFrame(rafId);
+      lenisInstance?.destroy();
     };
   }, []);
 

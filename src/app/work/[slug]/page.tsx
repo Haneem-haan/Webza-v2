@@ -71,10 +71,36 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       ? project.gallery
       : [project.image];
 
+  const caseStudyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description:
+      project.description ||
+      `Explore the ${project.title} design and development case study by Webza.`,
+    url: `${SITE_URL}/work/${project.slug}`,
+    image: project.image,
+    genre: project.category,
+    keywords: project.categories.join(", "),
+    ...(project.year ? { dateCreated: project.year } : {}),
+    creator: {
+      "@type": "Organization",
+      name: "Webza",
+      url: SITE_URL,
+    },
+    ...(safeLiveUrl ? { sameAs: safeLiveUrl } : {}),
+  };
+
   return (
     <ContactModalProvider>
       <Navbar />
       <main id="main-content" className={styles.caseStudyPage}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(caseStudyJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Top Hero Section */}
         <section className={styles.heroSection} aria-labelledby="project-title">
           <div className={styles.container}>

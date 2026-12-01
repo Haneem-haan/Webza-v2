@@ -173,7 +173,7 @@ export default function Services() {
                 width={900}
                 height={900}
                 className={styles.butterfly}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 450px"
+                sizes="(max-width: 768px) 220px, (max-width: 1200px) 360px, 450px"
                 loading="lazy"
               />
             </div>

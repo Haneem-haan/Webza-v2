@@ -21,39 +21,46 @@ export default function Navbar() {
   const pathname = usePathname();
   const openContactModal = useContactModal();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("#home");
+  const [scrolledSection, setScrolledSection] = useState("#home");
+  const activeSection =
+    pathname === "/work" || pathname.startsWith("/work/")
+      ? "#work"
+      : pathname === "/about"
+        ? "#about"
+        : pathname !== "/"
+          ? "#home"
+          : scrolledSection;
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
   const openContactFromNavbar = useCallback(() => {
     closeMobileMenu();
     openContactModal();
   }, [closeMobileMenu, openContactModal]);
 
-  // Track active section on scroll
+  // Track active section without triggering synchronous scroll reflows
   useEffect(() => {
-    const sectionIds = navigation.map((item) => item.href.replace("#", ""));
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
+    if (pathname !== "/") return;
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(`#${sectionIds[i]}`);
-          return;
+    const elements = navigation
+      .map((item) => document.getElementById(item.href.replace("#", "")))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntry = entries.find((entry) => entry.isIntersecting);
+        if (visibleEntry?.target.id) {
+          setScrolledSection(`#${visibleEntry.target.id}`);
         }
+      },
+      {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0,
       }
-      setActiveSection(
-        pathname === "/work"
-          ? "#work"
-          : pathname === "/about"
-            ? "#about"
-            : "#home"
-      );
-    };
+    );
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, [pathname]);
 
   return (

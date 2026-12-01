@@ -11,23 +11,30 @@ export default function CheckGridSection({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const isFinePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    if (!isFinePointer) return;
+
     let lastClientX = -1;
     let lastClientY = -1;
+    let frameId = 0;
 
-    const updateSpotlight = (clientX: number, clientY: number) => {
+    const flushSpotlight = () => {
+      frameId = 0;
       const el = containerRef.current;
-      if (!el) return;
+      if (!el || lastClientX < 0 || lastClientY < 0) return;
 
       const rect = el.getBoundingClientRect();
       const isInside =
-        clientX >= rect.left &&
-        clientX <= rect.right &&
-        clientY >= rect.top &&
-        clientY <= rect.bottom;
+        lastClientX >= rect.left &&
+        lastClientX <= rect.right &&
+        lastClientY >= rect.top &&
+        lastClientY <= rect.bottom;
 
       if (isInside) {
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
+        const x = lastClientX - rect.left;
+        const y = lastClientY - rect.top;
         el.style.setProperty("--mouse-x", `${x}px`);
         el.style.setProperty("--mouse-y", `${y}px`);
         el.style.setProperty("--spotlight-opacity", "0.38");
@@ -36,15 +43,21 @@ export default function CheckGridSection({
       }
     };
 
+    const scheduleSpotlight = () => {
+      if (!frameId) {
+        frameId = requestAnimationFrame(flushSpotlight);
+      }
+    };
+
     const handlePointerMove = (e: PointerEvent) => {
       lastClientX = e.clientX;
       lastClientY = e.clientY;
-      updateSpotlight(e.clientX, e.clientY);
+      scheduleSpotlight();
     };
 
     const handleScroll = () => {
       if (lastClientX >= 0 && lastClientY >= 0) {
-        updateSpotlight(lastClientX, lastClientY);
+        scheduleSpotlight();
       }
     };
 
@@ -62,6 +75,7 @@ export default function CheckGridSection({
     });
 
     return () => {
+      if (frameId) cancelAnimationFrame(frameId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("pointerout", handlePointerLeaveDoc);

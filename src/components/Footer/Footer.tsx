@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp } from "@/components/ui/Icons";
+import {
+  ArrowUp,
+  BehanceIcon,
+  DribbbleIcon,
+  InstagramIcon,
+  LinkedinIcon,
+} from "@/components/ui/Icons";
 import { CONTACT_EMAIL } from "@/lib/site";
 import styles from "./Footer.module.scss";
 
@@ -13,7 +19,7 @@ const links = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const services = [
@@ -91,7 +97,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Follow Webza on Instagram"
               >
-                ◎
+                <InstagramIcon size={15} />
               </a>
 
               <a
@@ -100,7 +106,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Follow Webza on Behance"
               >
-                Be
+                <BehanceIcon size={16} />
               </a>
 
               <a
@@ -109,7 +115,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Connect with Webza on LinkedIn"
               >
-                in
+                <LinkedinIcon size={15} />
               </a>
 
               <a
@@ -118,7 +124,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Follow Webza on Dribbble"
               >
-                ◉
+                <DribbbleIcon size={15} />
               </a>
             </div>
           </div>
@@ -129,8 +135,9 @@ export default function Footer() {
 
             <nav aria-label="Footer navigation">
               {links.map((link) => {
-                const href =
-                  link.href === "#about"
+                const href = link.href.startsWith("/")
+                  ? link.href
+                  : link.href === "#about"
                     ? "/about"
                     : link.href === "#work"
                       ? "/work"

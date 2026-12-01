@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Epilogue } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import WebMcpTools from "@/components/agents/WebMcpTools";
+import { SITE_URL } from "@/lib/site";
+import { SERVICES, STUDIO } from "@/lib/siteInfo";
 import "../styles/globals.scss";
 
 const epilogue = Epilogue({
@@ -91,26 +93,83 @@ export const metadata: Metadata = {
   },
 };
 
+const ORG_ID = `${SITE_URL}/#organization`;
+const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: STUDIO.locality,
+  addressRegion: STUDIO.region,
+  addressCountry: STUDIO.country,
+};
+
+// Site-wide entities. Page-specific nodes (WebPage, Service, etc.) are emitted
+// by the individual pages and reference these by @id.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Webza",
-  description:
-    "Digital creative studio specializing in web development, brand identity, and UI/UX design.",
-  url: SITE_URL,
-  telephone: "+91 98765 43210",
-  email: CONTACT_EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kozhikode",
-    addressRegion: "Kerala",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://instagram.com",
-    "https://behance.net",
-    "https://linkedin.com",
-    "https://dribbble.com",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: STUDIO.name,
+      alternateName: "Webza Studio",
+      description: STUDIO.summary,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/android-chrome-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${SITE_URL}/og-image-1200x630.png`,
+      email: STUDIO.email,
+      telephone: STUDIO.telephone,
+      address: postalAddress,
+      founder: STUDIO.founders.map((founder) => ({
+        "@type": "Person",
+        name: founder.name,
+        jobTitle: `Co-Founder — ${founder.role}`,
+      })),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: STUDIO.email,
+        telephone: STUDIO.telephone,
+        url: `${SITE_URL}/contact`,
+        availableLanguage: ["English"],
+      },
+      knowsAbout: SERVICES.map((service) => service.name),
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": LOCAL_BUSINESS_ID,
+      name: STUDIO.name,
+      description:
+        "Digital creative studio specializing in web development, digital marketing strategies, creative design, and e-commerce solutions.",
+      url: SITE_URL,
+      image: `${SITE_URL}/og-image-1200x630.png`,
+      logo: `${SITE_URL}/android-chrome-512x512.png`,
+      telephone: STUDIO.telephone,
+      email: STUDIO.email,
+      address: postalAddress,
+      parentOrganization: { "@id": ORG_ID },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Webza Digital Studio Services",
+        itemListElement: SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@id": `${SITE_URL}/#service-${service.slug}` },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: STUDIO.name,
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en",
+    },
   ],
 };
 
@@ -134,6 +193,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScroll>{children}</SmoothScroll>
+        <WebMcpTools />
       </body>
     </html>
   );

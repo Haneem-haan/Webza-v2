@@ -4,14 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "@/components/ui/Icons";
+import type { Project } from "@/types/project";
 import styles from "./Work.module.scss";
 import { usePublishedProjects } from "./usePublishedProjects";
 
-export default function Work() {
+interface WorkProps {
+  initialProjects?: Project[];
+}
+
+export default function Work({ initialProjects }: WorkProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const { projects, isLoading, error } = usePublishedProjects();
+  const { projects, isLoading, error } = usePublishedProjects(initialProjects);
 
   useEffect(() => {
     const section = sectionRef.current;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useContactModal } from "@/components/layout/ContactModalProvider";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -7,6 +8,56 @@ import styles from "./Hero.module.scss";
 
 export default function Hero() {
   const openContactModal = useContactModal();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isDesktopViewport = window.matchMedia("(min-width: 768px)").matches;
+    const saveData = Boolean(
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData
+    );
+
+    if (prefersReducedMotion || !isDesktopViewport || saveData) {
+      return;
+    }
+
+    let cancelled = false;
+    const startVideo = () => {
+      if (cancelled || !videoRef.current) return;
+      const el = videoRef.current;
+      if (!el.getAttribute("src")) {
+        el.src = "/videos/hero.mp4";
+      }
+      el.play().catch(() => {
+        // Autoplay may be blocked by browser policy; poster stays visible.
+      });
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const idleId = win.requestIdleCallback(startVideo, { timeout: 1500 });
+      return () => {
+        cancelled = true;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(startVideo, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, []);
 
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
@@ -70,13 +121,15 @@ export default function Hero() {
         ================================= */}
         <div className={styles.visual}>
           <video
+            ref={videoRef}
             className={styles.video}
-            src="/videos/hero.mp4"
-            autoPlay
+            width={1280}
+            height={720}
+            poster="/images/hero-poster.webp"
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-label="Webza showcase animation"
           />
         </div>

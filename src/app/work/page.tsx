@@ -4,8 +4,11 @@ import ContactModalProvider from "@/components/layout/ContactModalProvider";
 import CTA from "@/components/CTA/CTA";
 import Footer from "@/components/Footer/Footer";
 import WorkGallery from "@/components/Work/WorkGallery";
+import { getPublishedProjectsSafe } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 import styles from "./work.module.scss";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Selected Work",
@@ -22,7 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const initialProjects = await getPublishedProjectsSafe();
+
   return (
     <ContactModalProvider>
       <Navbar />
@@ -42,7 +47,7 @@ export default function WorkPage() {
                 curiosity, clarity, and care.
               </p>
             </div>
-            <WorkGallery />
+            <WorkGallery initialProjects={initialProjects} />
           </div>
         </section>
         <CTA />

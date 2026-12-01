@@ -251,3 +251,91 @@ export function MailIcon({
     </svg>
   );
 }
+
+export function InstagramIcon({
+  size = 15,
+  className,
+  style,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        verticalAlign: "middle",
+        flexShrink: 0,
+        ...style,
+      }}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+export function BehanceIcon({
+  size = 16,
+  className,
+  style,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        verticalAlign: "middle",
+        flexShrink: 0,
+        ...style,
+      }}
+    >
+      <path d="M9.7 11.2c1-.5 1.5-1.4 1.5-2.5 0-2-1.5-3.2-4.1-3.2H2v13h5.3c2.8 0 4.5-1.3 4.5-3.7 0-1.6-.8-2.9-2.1-3.6zM4.4 7.5h2.4c1.2 0 1.9.5 1.9 1.5 0 1-.7 1.5-1.9 1.5H4.4v-3zm2.6 8.9H4.4v-3.5H7c1.4 0 2.2.6 2.2 1.7 0 1.2-.8 1.8-2.2 1.8zM15.1 7.2h4.7v1.5h-4.7V7.2zm2.4 2.5c-2.8 0-4.7 2-4.7 4.7 0 2.9 1.8 4.7 4.8 4.7 2.1 0 3.7-1 4.3-2.7h-2.1c-.4.7-1.1 1-2.1 1-1.4 0-2.3-.8-2.4-2.2h6.8c.1-.3.1-.7.1-1 0-2.6-1.7-4.5-4.7-4.5zm-2.3 3.8c.2-1.2 1.1-2 2.3-2 1.3 0 2.1.8 2.2 2h-4.5z" />
+    </svg>
+  );
+}
+
+export function DribbbleIcon({
+  size = 15,
+  className,
+  style,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        verticalAlign: "middle",
+        flexShrink: 0,
+        ...style,
+      }}
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+      <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+      <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+    </svg>
+  );
+}

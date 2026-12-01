@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useContactModal } from "@/components/layout/ContactModalProvider";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import styles from "./CTA.module.scss";
@@ -38,7 +39,16 @@ export default function CTA() {
     >
       <div className={styles.card}>
         {/* Background image */}
-        <div className={styles.background} />
+        <div className={styles.background} aria-hidden="true">
+          <Image
+            src="/images/cta-bg.jpeg"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 1240px"
+            loading="lazy"
+            className={styles.backgroundImage}
+          />
+        </div>
 
         {/* Dark overlay */}
         <div className={styles.overlay} />

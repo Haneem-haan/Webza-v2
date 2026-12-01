@@ -17,6 +17,9 @@
   overflow: hidden;
 
   isolation: isolate;
+
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
 }
 
 /* =====================================================

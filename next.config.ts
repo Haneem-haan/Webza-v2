@@ -56,6 +56,41 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/videos/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // RFC 8288 Link header advertising agent-friendly resources.
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</index.md>; rel="alternate"; type="text/markdown"',
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
+              '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+            ].join(", "),
+          },
+          // "/" returns HTML or Markdown depending on the Accept header.
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+      {
         source: "/admin/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
@@ -69,7 +104,20 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      beforeFiles: [
+        {
+          // Content negotiation: agents asking for Markdown get /index.md.
+          source: "/",
+          has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
+          destination: "/index.md",
+        },
+        {
+          source: "/.well-known/mcp/server-card.json",
+          destination: "/mcp/server-card",
+        },
+      ],
+      afterFiles: [
       {
         source: "/works",
         destination: "/work",
@@ -86,7 +134,9 @@ const nextConfig: NextConfig = {
         source: "/projects/:slug*",
         destination: "/work/:slug*",
       },
-    ];
+      ],
+      fallback: [],
+    };
   },
 };
 

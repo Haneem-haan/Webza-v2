@@ -1,6 +1,10 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { deleteProjectImage } from "@/lib/cloudinary";
-import { deleteProject, updateProject } from "@/lib/projects";
+import {
+  deleteProject,
+  revalidatePublicProjectPaths,
+  updateProject,
+} from "@/lib/projects";
 import { validateProjectFields } from "@/lib/project-validation";
 import { enforceAdminRateLimit } from "@/lib/rate-limit";
 
@@ -38,6 +42,7 @@ export async function PATCH(request: Request, context: ProjectRouteContext) {
       return Response.json({ error: "Project not found." }, { status: 404 });
     }
 
+    revalidatePublicProjectPaths();
     return Response.json({ project });
   } catch (error) {
     console.error("Failed to update a project.", error);
@@ -68,6 +73,8 @@ export async function DELETE(request: Request, context: ProjectRouteContext) {
     if (!imagePublicId) {
       return Response.json({ error: "Project not found." }, { status: 404 });
     }
+
+    revalidatePublicProjectPaths();
 
     try {
       await deleteProjectImage(imagePublicId);

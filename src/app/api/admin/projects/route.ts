@@ -5,7 +5,11 @@ import {
   uploadProjectImage,
   validateProjectImage,
 } from "@/lib/cloudinary";
-import { createProject, getManagedProjects } from "@/lib/projects";
+import {
+  createProject,
+  getManagedProjects,
+  revalidatePublicProjectPaths,
+} from "@/lib/projects";
 import { validateProjectFields } from "@/lib/project-validation";
 import { enforceAdminRateLimit } from "@/lib/rate-limit";
 
@@ -63,6 +67,7 @@ export async function POST(request: Request) {
     const uploadedImage = await uploadProjectImage(image);
     uploadedPublicId = uploadedImage.publicId;
     const project = await createProject(validation.fields, uploadedImage);
+    revalidatePublicProjectPaths();
     return Response.json({ project }, { status: 201 });
   } catch (error) {
     if (error instanceof InvalidProjectImageError) {

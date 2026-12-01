@@ -3,12 +3,16 @@
 import { useEffect, useState } from "react";
 import type { Project } from "@/types/project";
 
-export function usePublishedProjects() {
+export function usePublishedProjects(initialProjects?: Project[]) {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(initialProjects === undefined);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (initialProjects !== undefined) {
+      return;
+    }
+
     let active = true;
 
     async function loadProjects() {
@@ -22,6 +26,7 @@ export function usePublishedProjects() {
         }
 
         if (active) {
+          setError(null);
           setProjects(result.projects);
         }
       } catch (loadError) {
@@ -43,7 +48,11 @@ export function usePublishedProjects() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialProjects]);
+
+  if (initialProjects !== undefined) {
+    return { projects: initialProjects, isLoading: false, error: null };
+  }
 
   return { projects, isLoading, error };
 }

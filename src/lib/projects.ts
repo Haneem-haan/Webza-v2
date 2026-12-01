@@ -1,6 +1,7 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
+import { revalidatePath } from "next/cache";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import type { ManagedProject, Project } from "@/types/project";
 import { getMysqlPool } from "@/lib/mysql";
@@ -119,6 +120,26 @@ export async function getPublishedProjects(): Promise<Project[]> {
   );
 
   return rows.map(toProject);
+}
+
+/** Fetches published projects cleanly without failing SSR or build routes when the database is unavailable. */
+export async function getPublishedProjectsSafe(): Promise<Project[] | undefined> {
+  try {
+    return await getPublishedProjects();
+  } catch (error) {
+    console.error("Failed to load published projects.", error);
+    return undefined;
+  }
+}
+
+/** Marks public portfolio routes and machine-readable indexes for revalidation after CMS edits. */
+export function revalidatePublicProjectPaths(): void {
+  revalidatePath("/");
+  revalidatePath("/work");
+  revalidatePath("/work/[slug]", "page");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
+  revalidatePath("/index.md");
 }
 
 export async function getPublishedProjectBySlug(

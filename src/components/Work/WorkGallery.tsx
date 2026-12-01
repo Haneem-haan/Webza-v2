@@ -4,12 +4,17 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import type { Project } from "@/types/project";
 import { usePublishedProjects } from "./usePublishedProjects";
 import styles from "./WorkGallery.module.scss";
 
-export default function WorkGallery() {
+interface WorkGalleryProps {
+  initialProjects?: Project[];
+}
+
+export default function WorkGallery({ initialProjects }: WorkGalleryProps) {
   const [activeFilter, setActiveFilter] = useState("All");
-  const { projects, isLoading, error } = usePublishedProjects();
+  const { projects, isLoading, error } = usePublishedProjects(initialProjects);
   const filters = useMemo(
     () => ["All", ...new Set(projects.flatMap((project) => project.categories))],
     [projects]
