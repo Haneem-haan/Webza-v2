@@ -3,7 +3,7 @@ import { Epilogue } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import WebMcpTools from "@/components/agents/WebMcpTools";
 import { SITE_URL } from "@/lib/site";
-import { SERVICES, STUDIO } from "@/lib/siteInfo";
+import { SERVICES, SOCIAL_PROFILES, STUDIO } from "@/lib/siteInfo";
 import "../styles/globals.scss";
 
 const epilogue = Epilogue({
@@ -95,6 +95,7 @@ export const metadata: Metadata = {
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+const sameAs = Object.values(SOCIAL_PROFILES);
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -112,7 +113,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: STUDIO.name,
-      alternateName: "Webza Studio",
+      alternateName: ["Webza Infotech", "Webza Studio"],
       description: STUDIO.summary,
       url: SITE_URL,
       logo: {
@@ -136,9 +137,11 @@ const jsonLd = {
         email: STUDIO.email,
         telephone: STUDIO.telephone,
         url: `${SITE_URL}/contact`,
+        sameAs: STUDIO.whatsapp,
         availableLanguage: ["English"],
       },
       knowsAbout: SERVICES.map((service) => service.name),
+      sameAs,
     },
     {
       "@type": "ProfessionalService",
@@ -153,6 +156,7 @@ const jsonLd = {
       email: STUDIO.email,
       address: postalAddress,
       parentOrganization: { "@id": ORG_ID },
+      sameAs,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Webza Digital Studio Services",
@@ -179,7 +183,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={epilogue.variable}>
       <head>
         <script
           type="application/ld+json"

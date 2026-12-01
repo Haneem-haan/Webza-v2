@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUp,
-  BehanceIcon,
-  DribbbleIcon,
+  FacebookIcon,
   InstagramIcon,
-  LinkedinIcon,
+  WhatsappIcon,
 } from "@/components/ui/Icons";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { SOCIAL_PROFILES, STUDIO } from "@/lib/siteInfo";
 import styles from "./Footer.module.scss";
 
 const links = [
@@ -92,39 +92,30 @@ export default function Footer() {
 
             <div className={styles.socials}>
               <a
-                href="https://instagram.com"
+                href={SOCIAL_PROFILES.instagram}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 aria-label="Follow Webza on Instagram"
               >
                 <InstagramIcon size={15} />
               </a>
 
               <a
-                href="https://behance.net"
+                href={SOCIAL_PROFILES.facebook}
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Webza on Behance"
+                rel="noopener noreferrer me"
+                aria-label="Follow Webza on Facebook"
               >
-                <BehanceIcon size={16} />
+                <FacebookIcon size={15} />
               </a>
 
               <a
-                href="https://linkedin.com"
+                href={STUDIO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Connect with Webza on LinkedIn"
+                aria-label="Chat with Webza on WhatsApp"
               >
-                <LinkedinIcon size={15} />
-              </a>
-
-              <a
-                href="https://dribbble.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Webza on Dribbble"
-              >
-                <DribbbleIcon size={15} />
+                <WhatsappIcon size={15} />
               </a>
             </div>
           </div>
@@ -178,7 +169,7 @@ export default function Footer() {
 
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 
-            <a href="tel:+919876543210">+91 98765 43210</a>
+            <a href={`tel:${STUDIO.telephone.replace(/\s+/g, "")}`}>{STUDIO.telephone}</a>
 
             <p>Kozhikode, Kerala, India</p>
           </div>

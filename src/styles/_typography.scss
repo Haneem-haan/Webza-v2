@@ -4,9 +4,13 @@
 // WEBZA — TYPOGRAPHY
 // =====================================================
 
+:where(html) {
+  --font-epilogue: "Epilogue", "Epilogue Fallback", sans-serif;
+}
+
 :root {
-  --font-display: var(--font-epilogue), sans-serif;
-  --font-body: var(--font-epilogue), sans-serif;
+  --font-display: var(--font-epilogue, "Epilogue"), sans-serif;
+  --font-body: var(--font-epilogue, "Epilogue"), sans-serif;
 }
 
 // Display typography

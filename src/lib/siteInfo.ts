@@ -12,7 +12,8 @@ export const STUDIO = {
     "Digital creative studio in Kozhikode, Kerala, India building websites, digital marketing strategies, brand identity & creative design, and e-commerce platforms for ambitious businesses.",
   url: SITE_URL,
   email: CONTACT_EMAIL,
-  telephone: "+91 98765 43210",
+  telephone: "+91 97782 38201",
+  whatsapp: "https://wa.me/919778238201",
   locality: "Kozhikode",
   region: "Kerala",
   country: "IN",
@@ -22,6 +23,13 @@ export const STUDIO = {
     { name: "Fazih", role: "Creative Direction, Brand Strategy & UI/UX" },
     { name: "Sarin", role: "Product Strategy, Client Partnerships & Growth" },
   ],
+} as const;
+
+/** Official profiles, used for JSON-LD sameAs and the footer social links. */
+export const SOCIAL_PROFILES = {
+  instagram: "https://www.instagram.com/webza_infotech/",
+  facebook: "https://www.facebook.com/profile.php?id=61564452133279",
+  googleBusiness: "https://www.google.com/search?kgmid=/g/11w8fx4wkc",
 } as const;
 
 export const SERVICES = [
