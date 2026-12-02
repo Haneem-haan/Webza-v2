@@ -27,9 +27,10 @@ export const metadata: Metadata = {
     template: "%s | Webza",
   },
   description:
-    "Webza Infotech is a complete digital growth partner in Kozhikode, Kerala: branding & creative design, website development, digital marketing & SEO, AI automation, custom software and mobile apps.",
+    "Webza Infotech is a remote-first, complete digital growth partner based in Kerala, India: branding & creative design, website development, digital marketing & SEO, AI automation, custom software and mobile apps.",
   keywords: [
-    "digital agency Kozhikode",
+    "digital agency Kerala",
+    "remote digital agency",
     "branding and logo design",
     "website development",
     "e-commerce website development",
@@ -106,7 +107,6 @@ const sameAs = Object.values(SOCIAL_PROFILES);
 
 const postalAddress = {
   "@type": "PostalAddress",
-  addressLocality: STUDIO.locality,
   addressRegion: STUDIO.region,
   addressCountry: STUDIO.country,
 };
@@ -162,6 +162,7 @@ const jsonLd = {
       telephone: STUDIO.telephone,
       email: STUDIO.email,
       address: postalAddress,
+      areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
       parentOrganization: { "@id": ORG_ID },
       sameAs,
       hasOfferCatalog: {

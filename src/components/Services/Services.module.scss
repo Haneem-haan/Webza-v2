@@ -275,40 +275,11 @@
 ===================================================== */
 
 .introCopy {
-  position: relative;
-
   align-self: end;
 
   max-width: 390px;
 
   padding-bottom: 4px;
-}
-
-.introVisual {
-  position: absolute;
-
-  right: -12px;
-  bottom: calc(100% + 4px);
-
-  width: 140px;
-  height: auto;
-
-  pointer-events: none;
-
-  filter: drop-shadow(0 18px 40px rgba(77, 70, 255, 0.25));
-
-  animation: floatVisual 7s ease-in-out infinite;
-}
-
-@keyframes floatVisual {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-4deg);
-  }
-
-  50% {
-    transform: translateY(-10px) rotate(2deg);
-  }
 }
 
 .introCopy p {
@@ -413,33 +384,58 @@
 
 
 /* =====================================================
-   SERVICE GRID
+   BENTO GRID
 ===================================================== */
 
-.serviceGrid {
+.bentoGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  /*
+    ┌───────────────────┬─────────┬─────────┐
+    │        01         │   02    │   03    │
+    ├─────────┬─────────┼─────────┴─────────┤
+    │   04    │   05    │   06  (visual)    │
+    └─────────┴─────────┴───────────────────┘
+  */
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(160px, 22svh, 210px));
+  grid-template-areas:
+    "card01 card01 card02 card03"
+    "card04 card05 card06 card06";
+
   gap: 14px;
 
   width: 100%;
+
   margin: 38px 0 0;
   padding: 0;
 
   list-style: none;
 }
 
+.card01 { grid-area: card01; }
+.card02 { grid-area: card02; }
+.card03 { grid-area: card03; }
+.card04 { grid-area: card04; }
+.card05 { grid-area: card05; }
+.card06 { grid-area: card06; }
+
 
 /* =====================================================
-   SERVICE CARD
+   BENTO CARD
 ===================================================== */
 
-.serviceCard {
-  --card-fg: #f5f5f5;
+.bentoCard {
+  --card-fg: #fff;
   --card-muted: rgba(245, 245, 245, 0.58);
-  --card-chip-border: rgba(255, 255, 255, 0.16);
-  --card-chip-bg: rgba(255, 255, 255, 0.04);
+  --card-line: rgba(255, 255, 255, 0.2);
+  --card-pill-bg: rgba(0, 0, 0, 0.6);
 
   position: relative;
+
+  overflow: hidden;
+
   min-width: 0;
 
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -455,32 +451,33 @@
     opacity 0.75s ease,
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.4s ease;
-  transition-delay: calc(var(--card-index, 0) * 0.08s);
 }
 
 .featured {
   --card-fg: #050505;
-  --card-muted: rgba(5, 5, 5, 0.66);
-  --card-chip-border: rgba(5, 5, 5, 0.18);
-  --card-chip-bg: rgba(5, 5, 5, 0.04);
+  --card-muted: rgba(5, 5, 5, 0.62);
+  --card-line: rgba(5, 5, 5, 0.18);
+  --card-pill-bg: rgba(245, 245, 245, 0.8);
 
   border-color: rgba(255, 255, 255, 0.9);
   background: #f5f5f5;
 }
 
-.services.isVisible .serviceCard {
+.services.isVisible .bentoCard {
   opacity: 1;
   transform: translateY(0);
 }
 
-.cardLink {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.services.isVisible .card01 { transition-delay: 0.05s; }
+.services.isVisible .card02 { transition-delay: 0.12s; }
+.services.isVisible .card03 { transition-delay: 0.19s; }
+.services.isVisible .card04 { transition-delay: 0.26s; }
+.services.isVisible .card05 { transition-delay: 0.33s; }
+.services.isVisible .card06 { transition-delay: 0.4s; }
 
-  height: 100%;
-  min-height: 268px;
-  padding: 16px 20px 22px;
+.cardLink {
+  position: absolute;
+  inset: 0;
 
   border-radius: inherit;
 
@@ -489,23 +486,29 @@
 
   &:focus-visible {
     outline: 2px solid $color-accent;
-    outline-offset: 3px;
+    outline-offset: -4px;
   }
 }
 
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+
+/* =====================================================
+   NUMBER + COUNT
+===================================================== */
 
 .cardNumber {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+
+  top: 13px;
+  left: 13px;
+
+  z-index: 3;
 
   width: 28px;
   height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   border-radius: 50%;
 
@@ -523,91 +526,108 @@
   color: #fff;
 }
 
-.cardArrow {
-  display: flex;
+.cardCount {
+  position: absolute;
+
+  top: 14px;
+  right: 14px;
+
+  z-index: 3;
+
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 5px;
 
-  width: 32px;
-  height: 32px;
+  padding: 6px 10px;
 
-  border: 1px solid var(--card-chip-border);
-  border-radius: 50%;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
 
+  background: var(--card-pill-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--card-fg);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1;
 
   transition:
     background 0.35s ease,
     color 0.35s ease,
-    border-color 0.35s ease,
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    border-color 0.35s ease;
 }
 
-.cardBody {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.bentoContent {
+  position: absolute;
+
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 2;
 }
 
-.cardBody h3 {
+.bentoContent h3 {
   margin: 0;
 
   color: inherit;
 
   font-family: var(--font-body), sans-serif;
-  font-size: 1.06rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
-.cardBody > p {
-  margin: 8px 0 0;
+.bentoContent p {
+  max-width: 390px;
+
+  margin: 7px 0 0;
 
   color: var(--card-muted);
 
   font-family: var(--font-body), sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
+}
+
+/* Visual card: keep the copy clear of the butterfly on the right. */
+.card06 .bentoContent {
+  right: 42%;
 }
 
 
 /* =====================================================
-   CHIPS
+   VISUAL (BUTTERFLY IN THE CARD BACKGROUND)
 ===================================================== */
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.butterfly {
+  position: absolute;
 
-  margin: auto 0 0;
-  padding: 18px 0 0;
+  top: 56%;
+  right: 12%;
 
-  list-style: none;
+  z-index: 1;
 
-  li {
-    padding: 5px 10px;
+  width: auto;
+  height: 112%;
 
-    border: 1px solid var(--card-chip-border);
-    border-radius: 999px;
+  pointer-events: none;
 
-    background: var(--card-chip-bg);
-    color: var(--card-fg);
+  transform: translateY(-50%) rotate(-6deg);
 
-    font-family: var(--font-body), sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-}
+  filter: drop-shadow(0 20px 50px rgba(77, 70, 255, 0.28));
 
-.chips .moreChip {
-  border-color: transparent;
-  background: $color-accent;
-  color: #050505;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
@@ -616,17 +636,20 @@
 ===================================================== */
 
 @media (hover: hover) {
-  .services.isVisible .serviceCard:hover {
+  .services.isVisible .bentoCard:hover {
     border-color: $color-accent;
     transform: translateY(-4px);
     transition-delay: 0s;
   }
 
-  .serviceCard:hover .cardArrow {
+  .bentoCard:hover .cardCount {
     border-color: $color-accent;
     background: $color-accent;
     color: #050505;
-    transform: rotate(45deg);
+  }
+
+  .bentoCard:hover .butterfly {
+    transform: translateY(-52%) rotate(-2deg) scale(1.05);
   }
 }
 
@@ -674,8 +697,14 @@
     font-size: clamp(2.2rem, 4vw, 3.2rem);
   }
 
-  .serviceGrid {
+  .bentoGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 190px);
+    grid-template-areas:
+      "card01 card01"
+      "card02 card03"
+      "card04 card05"
+      "card06 card06";
   }
 }
 
@@ -742,32 +771,67 @@
     align-self: flex-start;
   }
 
-  .introVisual {
-    display: none;
-  }
-
   .exploreLink {
     margin-top: 14px;
   }
 
-  .serviceGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .bentoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(170px, auto);
+    grid-template-areas:
+      "card01 card01"
+      "card02 card03"
+      "card04 card05"
+      "card06 card06";
+
     gap: 10px;
+
     margin-top: 24px;
   }
 
-  .serviceCard {
+  .bentoCard {
     border-radius: 16px;
   }
 
-  .cardLink {
-    min-height: 0;
-    gap: 22px;
-    padding: 14px 16px 18px;
+  .cardCount {
+    top: 13px;
+    right: 12px;
+    padding: 5px 8px;
+    font-size: 0.6rem;
   }
 
-  .cardBody > p {
-    font-size: 0.84rem;
+  /* Narrow cards: hide the count pill so it never crowds the number. */
+  .card02 .cardCount,
+  .card03 .cardCount,
+  .card04 .cardCount,
+  .card05 .cardCount {
+    display: none;
+  }
+
+  .bentoContent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .bentoContent h3 {
+    font-size: 0.78rem;
+  }
+
+  .bentoContent p {
+    margin-top: 5px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .card06 .bentoContent {
+    right: 46%;
+  }
+
+  .butterfly {
+    right: 0;
+    height: 110%;
   }
 }
 
@@ -777,17 +841,21 @@
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .brandTrack,
-  .introVisual {
+  .brandTrack {
     animation: none;
   }
 
   .revealItem,
   .revealHeading,
   .revealCopy,
-  .serviceCard {
+  .bentoCard {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .butterfly {
+    transform: translateY(-50%);
     transition: none;
   }
 }

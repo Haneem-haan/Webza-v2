@@ -8,7 +8,7 @@ import { STUDIO } from "@/lib/siteInfo";
 import styles from "@/components/ContactPage/ContactPage.module.scss";
 
 const description =
-  "Contact Webza Infotech in Kozhikode, Kerala. Email, phone and a project inquiry form for branding, websites, digital marketing, AI automation, custom software and mobile apps.";
+  "Contact Webza Infotech, a remote-first team based in Kerala, India. Email, phone and a project inquiry form for branding, websites, digital marketing, AI automation, custom software and mobile apps.";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -65,8 +65,8 @@ export default function ContactPage() {
                 <a href={telHref}>{STUDIO.telephone}</a>
               </div>
               <div>
-                <h2>Studio</h2>
-                <p>{STUDIO.location}</p>
+                <h2>Where we work</h2>
+                <p>{STUDIO.workMode}</p>
               </div>
             </address>
 

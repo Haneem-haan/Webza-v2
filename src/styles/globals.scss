@@ -90,8 +90,17 @@ html {
   scroll-snap-stop: normal;
 }
 
-#main-content > #home {
+/* The first section of every page sits below the (non-fixed) navbar. Never
+   snap to it, or the page jumps down on load and hides the navbar. */
+#main-content > #home,
+#main-content > section:first-of-type {
   scroll-snap-align: none;
+}
+
+/* "Home" / logo links target #home: land at the very top so the navbar
+   stays visible (Lenis and native anchor jumps both honour scroll-margin). */
+#home {
+  scroll-margin-top: 200px;
 }
 
 body {

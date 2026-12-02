@@ -122,8 +122,13 @@
    HERO
 ===================================================== */
 
+/* Each section fills one viewport (the navbar sits above the hero). */
 .hero {
-  padding: clamp(70px, 9vw, 120px) 0 clamp(56px, 7vw, 96px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 66px);
+  padding: 32px 0 48px;
 }
 
 .heroTitle {
@@ -156,6 +161,16 @@
   align-items: center;
   gap: 14px;
   margin-top: 36px;
+
+  @media (max-width: 767px) {
+    gap: 10px;
+    margin-top: 28px;
+
+    .primaryBtn,
+    .ghostBtn {
+      padding: 12px 18px;
+    }
+  }
 }
 
 /* ---------- Journey strip ---------- */
@@ -209,13 +224,25 @@
     font-size: 0.85rem;
   }
 
-  @media (max-width: $breakpoint-tablet) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 28px;
-    border-top: 0;
+  /* Mobile: one compact row of four so the hero fits one screen. */
+  @media (max-width: 767px) {
+    margin-top: 36px;
 
     li {
-      border-top: 1px solid $color-border;
+      gap: 4px;
+      padding: 16px 8px 0 0;
+
+      &::before {
+        font-size: 0.6rem;
+      }
+    }
+
+    strong {
+      font-size: 1rem;
+    }
+
+    span {
+      display: none;
     }
   }
 }
@@ -238,10 +265,17 @@
 
 .aside {
   position: sticky;
-  top: 32px;
+  top: 0;
   align-self: start;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+
   @media (max-width: $breakpoint-laptop) {
+    display: block;
+    height: auto;
     top: 0;
     z-index: 20;
     margin: 0 (-$padding-tablet);
@@ -368,22 +402,33 @@
   min-width: 0;
 }
 
+/* One category = one viewport, content centred, snapping like the rest of the site. */
 .category {
-  scroll-margin-top: 32px;
-  padding: clamp(40px, 5vw, 64px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 100svh;
+  padding: 48px 0;
+
   border-top: 1px solid $color-border;
 
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+
   &:first-child {
-    padding-top: 8px;
     border-top: 0;
   }
 
+  /* Tablet: the sticky tab bar (≈60px) covers the top of each section. */
   @media (max-width: $breakpoint-laptop) {
-    scroll-margin-top: 72px;
+    min-height: calc(100svh - 60px);
+    padding: 36px 0;
+    scroll-margin-top: 60px;
+  }
 
-    &:first-child {
-      padding-top: 40px;
-    }
+  @media (max-width: 767px) {
+    padding: 16px 0;
   }
 }
 
@@ -392,6 +437,26 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(18px, 3vw, 36px);
   align-items: start;
+
+  /* Mobile: number sits inline above the title to save height. */
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    .categoryNumber {
+      font-size: 2.4rem;
+    }
+
+    .categoryTitle {
+      font-size: 1.7rem;
+    }
+
+    .categoryDescription {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  }
 }
 
 .categoryNumber {
@@ -433,9 +498,9 @@
 
 .itemList {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   column-gap: 28px;
-  margin: 36px 0 0;
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
 
@@ -443,7 +508,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 16px 4px;
+    padding: 14px 4px;
     border-bottom: 1px solid $color-border-soft;
     color: rgba(245, 245, 245, 0.88);
     font-size: 1rem;
@@ -465,12 +530,26 @@
     }
   }
 
-  @media (max-width: $breakpoint-tablet) {
-    grid-template-columns: minmax(0, 1fr);
+  /* Mobile: compact chips so a whole category fits on one phone screen. */
+  @media (max-width: 767px) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
 
     li {
-      padding: 14px 2px;
-      font-size: 0.95rem;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid $color-border;
+      border-radius: $radius-pill;
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .itemMarker {
+      width: 5px;
+      height: 5px;
     }
   }
 }
@@ -495,7 +574,17 @@
 ===================================================== */
 
 .closing {
-  padding: clamp(56px, 8vw, 120px) 0 clamp(72px, 9vw, 140px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 48px 0;
+  scroll-snap-align: start;
+
+  @media (max-width: 767px) {
+    min-height: 0;
+    padding: 56px 0 72px;
+  }
 }
 
 .closingPanel {

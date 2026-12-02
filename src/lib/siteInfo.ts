@@ -9,15 +9,16 @@ export const STUDIO = {
   name: "Webza",
   tagline: "Complete Digital Growth Partner",
   summary:
-    "Complete digital growth partner in Kozhikode, Kerala, India: branding & creative design, website development, digital marketing, AI automation, custom software and mobile apps, all under one roof.",
+    "Remote-first complete digital growth partner based in Kerala, India: branding & creative design, website development, digital marketing, AI automation, custom software and mobile apps, all under one roof.",
   url: SITE_URL,
   email: CONTACT_EMAIL,
   telephone: "+91 97782 38201",
   whatsapp: "https://wa.me/919778238201",
-  locality: "Kozhikode",
   region: "Kerala",
   country: "IN",
-  location: "Kozhikode, Kerala, India",
+  location: "Remote-first team based in Kerala, India",
+  /** Short public line for footer / contact page (no physical office). */
+  workMode: "Remote-first · Working with clients worldwide",
   founders: [
     { name: "Haneem", role: "Full-Stack Engineering, Tech & AI Solutions" },
     { name: "Fazih", role: "Creative Direction, Brand Strategy & UI/UX" },
@@ -38,6 +39,8 @@ export interface ServiceCategory {
   name: string;
   /** Short label for compact UI such as the footer and nav chips. */
   shortName: string;
+  /** One short line for compact cards (home page bento). */
+  summary: string;
   description: string;
   items: readonly string[];
 }
@@ -59,6 +62,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "01",
     name: "Branding & Creative Design",
     shortName: "Branding & Design",
+    summary: "Logos, brand kits and creatives that make you memorable.",
     description:
       "Brand identities and creative assets that make your business recognisable, consistent and memorable everywhere it shows up.",
     items: [
@@ -76,6 +80,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "02",
     name: "Website Development",
     shortName: "Website Development",
+    summary: "Fast, responsive websites and online stores that convert.",
     description:
       "Fast, responsive websites and online stores built to look sharp, load quickly and turn visitors into customers.",
     items: [
@@ -93,6 +98,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "03",
     name: "Digital Marketing & Growth",
     shortName: "Digital Marketing",
+    summary: "SEO, social media and ads that bring the right customers.",
     description:
       "SEO, social media and paid campaigns that bring the right people to your business and measure every result.",
     items: [
@@ -114,6 +120,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "04",
     name: "AI Automation & Integration",
     shortName: "AI Automation",
+    summary: "Chatbots, WhatsApp and workflows that work for you 24/7.",
     description:
       "AI chatbots, WhatsApp flows and automated workflows that save time, answer customers instantly and cut manual work.",
     items: [
@@ -131,6 +138,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "05",
     name: "Custom Software & Dashboard Development",
     shortName: "Software & Dashboards",
+    summary: "CRMs, dashboards and systems built around your business.",
     description:
       "Custom software, CRMs and dashboards built around how your business actually runs, so your team works from one clear system.",
     items: [
@@ -147,6 +155,7 @@ export const SERVICES: readonly ServiceCategory[] = [
     number: "06",
     name: "Mobile App Development",
     shortName: "Mobile Apps",
+    summary: "Android, iOS and cross-platform apps your customers love.",
     description:
       "Android, iOS and cross-platform apps that put your business in your customers' pockets.",
     items: [
@@ -189,7 +198,7 @@ export const KEY_PAGES = [
     path: "/contact",
     name: "Contact",
     description:
-      "Email, phone and location details, plus a project inquiry form.",
+      "Email, phone and WhatsApp details, plus a project inquiry form.",
   },
   {
     path: "/privacy-policy",

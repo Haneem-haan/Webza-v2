@@ -15,7 +15,7 @@ const PAGE_URL = `${SITE_URL}/services`;
 const TOTAL_SERVICES = SERVICES.reduce((sum, s) => sum + s.items.length, 0);
 
 const description =
-  "Branding & creative design, website development, digital marketing & growth, AI automation, custom software & dashboards, and mobile apps. Complete digital solutions from Webza, Kozhikode.";
+  "Branding & creative design, website development, digital marketing & growth, AI automation, custom software & dashboards, and mobile apps. Complete digital solutions from Webza, a remote-first team based in Kerala, India.";
 
 export const metadata: Metadata = {
   title: "Services — Complete Digital Solutions",

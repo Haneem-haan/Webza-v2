@@ -16,11 +16,11 @@ const brands = [
   "NEXTYPE",
 ];
 
-/** How many sub-services each home card previews before "+N more". */
-const PREVIEW_COUNT = 3;
-
 /** The card rendered inverted (light) to give the grid a focal point. */
 const FEATURED_SLUG = "ai-automation";
+
+/** The wide card that carries the 3D butterfly visual in its background. */
+const VISUAL_SLUG = "mobile-app-development";
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,7 +38,7 @@ export default function Services() {
         }
       },
       {
-        threshold: 0.08,
+        threshold: 0.12,
       }
     );
 
@@ -97,26 +97,15 @@ export default function Services() {
             </div>
 
             <h2 id="services-title" className={styles.revealHeading}>
-              Complete digital solutions<span className={styles.accent}>.</span>
+              Complete digital solutions,
               <br />
               <span className={styles.headingSoft}>
-                From brand creation to business growth.
+                from brand to growth<span className={styles.accent}>.</span>
               </span>
             </h2>
           </div>
 
           <div className={`${styles.introCopy} ${styles.revealCopy}`}>
-            <Image
-              src="/images/butterfly.png"
-              alt=""
-              width={900}
-              height={900}
-              className={styles.introVisual}
-              sizes="140px"
-              loading="lazy"
-              aria-hidden="true"
-            />
-
             <p>
               We help businesses build, launch, automate and grow with complete
               digital solutions under one roof.
@@ -132,46 +121,48 @@ export default function Services() {
         </div>
 
         {/* =====================================================
-            SERVICE CARDS
+            SERVICES BENTO
         ===================================================== */}
-        <ul className={styles.serviceGrid} role="list">
+        <ul className={styles.bentoGrid} role="list">
           {SERVICES.map((service, index) => {
-            const preview = service.items.slice(0, PREVIEW_COUNT);
-            const remaining = service.items.length - preview.length;
             const isFeatured = service.slug === FEATURED_SLUG;
+            const hasVisual = service.slug === VISUAL_SLUG;
 
             return (
               <li
                 key={service.slug}
-                className={`${styles.serviceCard} ${
+                className={`${styles.bentoCard} ${styles[`card0${index + 1}`]} ${
                   isFeatured ? styles.featured : ""
                 }`}
-                style={{ "--card-index": index } as React.CSSProperties}
               >
                 <Link
                   href={`/services#${service.slug}`}
                   className={styles.cardLink}
                   aria-label={`${service.name}: ${service.items.length} services. View details`}
                 >
-                  <div className={styles.cardTop}>
-                    <span className={styles.cardNumber}>{service.number}</span>
-                    <span className={styles.cardArrow} aria-hidden="true">
-                      <ArrowUpRight size={14} strokeWidth={2} />
-                    </span>
-                  </div>
+                  {hasVisual && (
+                    <Image
+                      src="/images/butterfly.png"
+                      alt=""
+                      width={900}
+                      height={900}
+                      className={styles.butterfly}
+                      sizes="(max-width: 767px) 180px, 260px"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                  )}
 
-                  <div className={styles.cardBody}>
+                  <span className={styles.cardNumber}>{service.number}</span>
+
+                  <span className={styles.cardCount} aria-hidden="true">
+                    {service.items.length} services
+                    <ArrowUpRight size={11} strokeWidth={2.2} />
+                  </span>
+
+                  <div className={styles.bentoContent}>
                     <h3>{service.name}</h3>
-                    <p>{service.description}</p>
-
-                    <ul className={styles.chips} aria-hidden="true">
-                      {preview.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                      {remaining > 0 && (
-                        <li className={styles.moreChip}>+{remaining} more</li>
-                      )}
-                    </ul>
+                    <p>{service.summary}</p>
                   </div>
                 </Link>
               </li>

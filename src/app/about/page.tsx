@@ -15,14 +15,14 @@ import styles from "@/components/AboutPage/AboutPage.module.scss";
 export const metadata: Metadata = {
   title: "About Us — The Webza Way of Crafting",
   description:
-    "Meet Webza, your complete digital growth partner in Kozhikode: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
+    "Meet Webza, your remote-first, complete digital growth partner: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: "About Us — The Webza Way of Crafting | Webza",
     description:
-      "Meet Webza, your complete digital growth partner in Kozhikode: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
+      "Meet Webza, your remote-first, complete digital growth partner: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
     url: `${SITE_URL}/about`,
   },
 };

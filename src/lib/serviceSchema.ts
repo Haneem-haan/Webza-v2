@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/site";
-import { SERVICES, STUDIO } from "@/lib/siteInfo";
+import { SERVICES } from "@/lib/siteInfo";
 
 /** Stable JSON-LD @id for a service category, shared by every page. */
 export function serviceId(slug: string): string {
@@ -22,7 +22,7 @@ export function buildServiceNodes() {
     serviceType: service.name,
     description: service.description,
     provider,
-    areaServed: { "@type": "Place", name: STUDIO.location },
+    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
     url: serviceUrl(service.slug),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

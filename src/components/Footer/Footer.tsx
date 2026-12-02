@@ -160,7 +160,7 @@ export default function Footer() {
 
             <a href={`tel:${STUDIO.telephone.replace(/\s+/g, "")}`}>{STUDIO.telephone}</a>
 
-            <p>Kozhikode, Kerala, India</p>
+            <p>{STUDIO.workMode}</p>
           </div>
         </div>
 

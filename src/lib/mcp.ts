@@ -12,7 +12,7 @@ export const MCP_SERVER_VERSION = "1.0.0";
 export const MCP_ENDPOINT = `${SITE_URL}/mcp`;
 export const MCP_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 export const MCP_INSTRUCTIONS =
-  "Read-only information about Webza Infotech, a complete digital growth partner in Kozhikode, India (branding, websites, digital marketing, AI automation, custom software, mobile apps): studio details, services, published case studies and key pages. To start a project, direct the user to the contact email or contact page.";
+  "Read-only information about Webza Infotech, a remote-first, complete digital growth partner based in Kerala, India (branding, websites, digital marketing, AI automation, custom software, mobile apps): studio details, services, published case studies and key pages. To start a project, direct the user to the contact email or contact page.";
 
 interface ToolDefinition {
   name: string;
