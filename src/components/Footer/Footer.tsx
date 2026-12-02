@@ -10,24 +10,16 @@ import {
   WhatsappIcon,
 } from "@/components/ui/Icons";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { SOCIAL_PROFILES, STUDIO } from "@/lib/siteInfo";
+import { SERVICES, SOCIAL_PROFILES, STUDIO } from "@/lib/siteInfo";
 import styles from "./Footer.module.scss";
 
 const links = [
   { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Process", href: "#process" },
   { label: "Contact", href: "/contact" },
-];
-
-const services = [
-  "Web Design & Development",
-  "Brand Identity",
-  "UI/UX Design",
-  "Digital Marketing",
-  "Creative & Content",
 ];
 
 export default function Footer() {
@@ -86,8 +78,8 @@ export default function Footer() {
             </Link>
 
             <p>
-              We build digital experiences that help brands grow, stand out and
-              succeed online.
+              Your complete digital growth partner. One team. Every digital
+              solution. Complete business growth.
             </p>
 
             <div className={styles.socials}>
@@ -150,13 +142,10 @@ export default function Footer() {
             <h3>Services</h3>
 
             <nav aria-label="Footer services">
-              {services.map((service) => (
-                <a
-                  key={service}
-                  href={pathname === "/" ? "#services" : "/#services"}
-                >
-                  {service}
-                </a>
+              {SERVICES.map((service) => (
+                <Link key={service.slug} href={`/services#${service.slug}`}>
+                  {service.shortName}
+                </Link>
               ))}
             </nav>
           </div>

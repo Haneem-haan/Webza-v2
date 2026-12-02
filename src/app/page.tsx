@@ -11,22 +11,14 @@ import Footer from "@/components/Footer/Footer";
 import ContactModalProvider from "@/components/layout/ContactModalProvider";
 import { getPublishedProjectsSafe } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
-import { SERVICES, STUDIO } from "@/lib/siteInfo";
+import { STUDIO } from "@/lib/siteInfo";
+import { buildServiceNodes } from "@/lib/serviceSchema";
 
 export const revalidate = 60;
 
 function buildHomeJsonLd(projects: Awaited<ReturnType<typeof getPublishedProjectsSafe>>) {
   const orgRef = { "@id": `${SITE_URL}/#organization` };
-  const services = SERVICES.map((service) => ({
-    "@type": "Service",
-    "@id": `${SITE_URL}/#service-${service.slug}`,
-    name: service.name,
-    serviceType: service.name,
-    description: service.description,
-    provider: orgRef,
-    areaServed: { "@type": "Place", name: STUDIO.location },
-    url: `${SITE_URL}/#services`,
-  }));
+  const services = buildServiceNodes();
 
   const featuredWork = (projects ?? []).slice(0, 12).map((project, index) => ({
     "@type": "ListItem",

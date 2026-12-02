@@ -86,9 +86,9 @@ export default function Hero() {
 
           {/* Description */}
           <p className={styles.description}>
-            Web design, development and branding for
+            Branding, websites, marketing, AI automation, software and apps.
             <br className={styles.desktopBreak} />
-            ambitious brands that want to stand out.
+            One team for complete business growth.
           </p>
 
           {/* CTA */}

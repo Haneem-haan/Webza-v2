@@ -25,7 +25,9 @@ export default function Navbar() {
   const activeSection =
     pathname === "/work" || pathname.startsWith("/work/")
       ? "#work"
-      : pathname === "/about"
+      : pathname === "/services"
+        ? "#services"
+        : pathname === "/about"
         ? "#about"
         : pathname !== "/"
           ? "#home"
@@ -86,7 +88,9 @@ export default function Navbar() {
               const href =
                 item.href === "#about"
                   ? "/about"
-                  : item.href === "#work"
+                  : item.href === "#services"
+                    ? "/services"
+                    : item.href === "#work"
                     ? "/work"
                     : pathname === "/"
                       ? item.href
@@ -94,6 +98,7 @@ export default function Navbar() {
               const isActive =
                 (pathname === "/about" && item.href === "#about") ||
                 (pathname === "/work" && item.href === "#work") ||
+                (pathname === "/services" && item.href === "#services") ||
                 (pathname === "/" && activeSection === item.href);
 
               return (

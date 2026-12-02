@@ -23,20 +23,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Webza — Digital Creative Studio",
+    default: "Webza — Complete Digital Growth Partner",
     template: "%s | Webza",
   },
   description:
-    "Webza creates digital experiences, brands, and technology for ambitious businesses. Full-service web development, UI/UX design, and brand identity.",
+    "Webza Infotech is a complete digital growth partner in Kozhikode, Kerala: branding & creative design, website development, digital marketing & SEO, AI automation, custom software and mobile apps.",
   keywords: [
-    "digital studio",
-    "web development",
-    "creative agency",
-    "UI/UX design",
-    "brand identity",
-    "Next.js agency",
-    "ecommerce",
-    "modern websites",
+    "digital agency Kozhikode",
+    "branding and logo design",
+    "website development",
+    "e-commerce website development",
+    "digital marketing",
+    "SEO and AI search optimization",
+    "AI automation",
+    "WhatsApp automation",
+    "custom software development",
+    "CRM and dashboards",
+    "mobile app development",
+    "Webza Infotech",
   ],
   authors: [{ name: "Webza Studio", url: SITE_URL }],
   creator: "Webza",
@@ -53,9 +57,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Webza — Digital Creative Studio",
+    title: "Webza — Complete Digital Growth Partner",
     description:
-      "Webza creates digital experiences, brands, and technology for ambitious businesses.",
+      "Branding, websites, marketing, AI automation, software and apps. One team for complete business growth.",
     url: SITE_URL,
     siteName: "Webza",
     locale: "en_US",
@@ -65,15 +69,15 @@ export const metadata: Metadata = {
         url: "/link-preview-og-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "Webza — Digital Creative Studio",
+        alt: "Webza — Complete Digital Growth Partner",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webza — Digital Creative Studio",
+    title: "Webza — Complete Digital Growth Partner",
     description:
-      "Webza creates digital experiences, brands, and technology for ambitious businesses.",
+      "Branding, websites, marketing, AI automation, software and apps. One team for complete business growth.",
     images: ["/link-preview-og-1200x630.png"],
   },
   manifest: "/site.webmanifest",
@@ -92,6 +96,9 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
 };
+
+/** Google Tag Manager container. */
+const GTM_ID = "GTM-5J3MSCXN";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
@@ -148,7 +155,7 @@ const jsonLd = {
       "@id": LOCAL_BUSINESS_ID,
       name: STUDIO.name,
       description:
-        "Digital creative studio specializing in web development, digital marketing strategies, creative design, and e-commerce solutions.",
+        "Complete digital growth partner offering branding & creative design, website development, digital marketing & growth, AI automation & integration, custom software & dashboards, and mobile app development.",
       url: SITE_URL,
       image: `${SITE_URL}/link-preview-og-1200x630.png`,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
@@ -159,7 +166,7 @@ const jsonLd = {
       sameAs,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Webza Digital Studio Services",
+        name: "Webza Services",
         itemListElement: SERVICES.map((service) => ({
           "@type": "Offer",
           itemOffered: { "@id": `${SITE_URL}/#service-${service.slug}` },
@@ -185,6 +192,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={epilogue.variable}>
       <head>
+        {/* Google Tag Manager */}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

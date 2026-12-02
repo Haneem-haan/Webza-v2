@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "@/components/ui/Icons";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
+import { SERVICES } from "@/lib/siteInfo";
 import styles from "./Services.module.scss";
 
 const brands = [
@@ -15,36 +16,11 @@ const brands = [
   "NEXTYPE",
 ];
 
-const bentoServices = [
-  {
-    number: "01",
-    title: "WEB DEVELOPMENT",
-    description:
-      "Fast, responsive websites that deliver results and create meaningful digital experiences.",
-    cardKey: "card01",
-  },
-  {
-    number: "02",
-    title: "DIGITAL MARKETING STRATEGIES",
-    description:
-      "Data-driven marketing strategies that help ambitious brands reach the right audience and grow.",
-    cardKey: "card02",
-  },
-  {
-    number: "03",
-    title: "CREATIVE DESIGN SERVICE",
-    description:
-      "Visual identities and creative experiences designed to make your brand stand out.",
-    cardKey: "card03",
-  },
-  {
-    number: "04",
-    title: "E-COMMERCE",
-    description:
-      "Conversion-focused digital storefronts designed for modern brands.",
-    cardKey: "card04",
-  },
-];
+/** How many sub-services each home card previews before "+N more". */
+const PREVIEW_COUNT = 3;
+
+/** The card rendered inverted (light) to give the grid a focal point. */
+const FEATURED_SLUG = "ai-automation";
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,7 +38,7 @@ export default function Services() {
         }
       },
       {
-        threshold: 0.12,
+        threshold: 0.08,
       }
     );
 
@@ -121,20 +97,33 @@ export default function Services() {
             </div>
 
             <h2 id="services-title" className={styles.revealHeading}>
-              End-to-end digital
+              Complete digital solutions<span className={styles.accent}>.</span>
               <br />
-              solutions for modern brands.
+              <span className={styles.headingSoft}>
+                From brand creation to business growth.
+              </span>
             </h2>
           </div>
 
           <div className={`${styles.introCopy} ${styles.revealCopy}`}>
+            <Image
+              src="/images/butterfly.png"
+              alt=""
+              width={900}
+              height={900}
+              className={styles.introVisual}
+              sizes="140px"
+              loading="lazy"
+              aria-hidden="true"
+            />
+
             <p>
-              We combine strategy, creativity and technology to build digital
-              experiences that drive results.
+              We help businesses build, launch, automate and grow with complete
+              digital solutions under one roof.
             </p>
 
-            <Link href="#work" className={styles.exploreLink}>
-              Explore Services
+            <Link href="/services" className={styles.exploreLink}>
+              Explore all services
               <span className={styles.exploreArrow} aria-hidden="true">
                 <ArrowRight size={14} strokeWidth={2} />
               </span>
@@ -143,42 +132,52 @@ export default function Services() {
         </div>
 
         {/* =====================================================
-            SERVICES BENTO
+            SERVICE CARDS
         ===================================================== */}
-        <div className={styles.bentoGrid}>
-          {bentoServices.map((service) => (
-            <article
-              key={service.number}
-              className={`${styles.bentoCard} ${
-                styles[service.cardKey as keyof typeof styles]
-              }`}
-            >
-              <div className={styles.cardNumber}>{service.number}</div>
+        <ul className={styles.serviceGrid} role="list">
+          {SERVICES.map((service, index) => {
+            const preview = service.items.slice(0, PREVIEW_COUNT);
+            const remaining = service.items.length - preview.length;
+            const isFeatured = service.slug === FEATURED_SLUG;
 
-              <div className={styles.bentoContent}>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
-            </article>
-          ))}
+            return (
+              <li
+                key={service.slug}
+                className={`${styles.serviceCard} ${
+                  isFeatured ? styles.featured : ""
+                }`}
+                style={{ "--card-index": index } as React.CSSProperties}
+              >
+                <Link
+                  href={`/services#${service.slug}`}
+                  className={styles.cardLink}
+                  aria-label={`${service.name}: ${service.items.length} services. View details`}
+                >
+                  <div className={styles.cardTop}>
+                    <span className={styles.cardNumber}>{service.number}</span>
+                    <span className={styles.cardArrow} aria-hidden="true">
+                      <ArrowUpRight size={14} strokeWidth={2} />
+                    </span>
+                  </div>
 
-          {/* 05 — 3D VISUAL */}
-          <article className={`${styles.bentoCard} ${styles.card05}`}>
-            <div className={styles.cardNumber}>05</div>
+                  <div className={styles.cardBody}>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
 
-            <div className={styles.visualImage}>
-              <Image
-                src="/images/butterfly.png"
-                alt="Webza digital visual artifact"
-                width={900}
-                height={900}
-                className={styles.butterfly}
-                sizes="(max-width: 768px) 220px, (max-width: 1200px) 360px, 450px"
-                loading="lazy"
-              />
-            </div>
-          </article>
-        </div>
+                    <ul className={styles.chips} aria-hidden="true">
+                      {preview.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                      {remaining > 0 && (
+                        <li className={styles.moreChip}>+{remaining} more</li>
+                      )}
+                    </ul>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

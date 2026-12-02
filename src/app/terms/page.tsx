@@ -4,7 +4,7 @@ import { ArrowLeft } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and conditions for Webza Digital Creative Studio.",
+  description: "Terms and conditions for Webza Infotech.",
 };
 
 export default function TermsAndConditions() {

@@ -2,14 +2,23 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
+// Google Tag Manager + Google Analytics 4 (incl. GTM preview / Tag Assistant).
+const GOOGLE_TAG_SCRIPT =
+  "https://www.googletagmanager.com https://*.googletagmanager.com https://tagassistant.google.com";
+const GOOGLE_TAG_CONNECT =
+  "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const GOOGLE_TAG_IMG =
+  "https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com";
+
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://res.cloudinary.com data: blob:",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${GOOGLE_TAG_SCRIPT}`,
+  "style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagassistant.google.com",
+  `img-src 'self' https://res.cloudinary.com data: blob: ${GOOGLE_TAG_IMG}`,
   "media-src 'self'",
-  "font-src 'self'",
-  "connect-src 'self'",
+  "font-src 'self' https://fonts.gstatic.com",
+  `connect-src 'self' ${GOOGLE_TAG_CONNECT}`,
+  "frame-src https://www.googletagmanager.com https://tagassistant.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

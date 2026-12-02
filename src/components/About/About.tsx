@@ -156,8 +156,9 @@ export default function About() {
           <div className={`${styles.rightColumn} ${styles.reveal}`}>
             <p className={styles.description}>
               Webza was born from the idea that great design and smart technology
-              can transform brands. We partner with businesses to create digital
-              products, websites and brands that connect, engage and grow.
+              can transform businesses. From brand identity and websites to
+              marketing, AI automation, custom software and mobile apps, we bring
+              every digital solution together under one roof.
             </p>
 
             <div className={styles.stats}>

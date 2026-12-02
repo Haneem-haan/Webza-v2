@@ -110,7 +110,9 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             const href =
               item.href === "#about"
                 ? "/about"
-                : item.href === "#work"
+                : item.href === "#services"
+                  ? "/services"
+                  : item.href === "#work"
                   ? "/work"
                   : pathname === "/"
                     ? item.href
@@ -118,6 +120,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             const isActive =
               (pathname === "/about" && item.href === "#about") ||
               (pathname === "/work" && item.href === "#work") ||
+              (pathname === "/services" && item.href === "#services") ||
               (pathname === "/" && index === 0);
 
             return (

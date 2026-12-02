@@ -8,7 +8,7 @@ import { STUDIO } from "@/lib/siteInfo";
 import styles from "@/components/ContactPage/ContactPage.module.scss";
 
 const description =
-  "Contact Webza, a digital creative studio in Kozhikode, Kerala. Email, phone and a project inquiry form for web development, branding, marketing and e-commerce.";
+  "Contact Webza Infotech in Kozhikode, Kerala. Email, phone and a project inquiry form for branding, websites, digital marketing, AI automation, custom software and mobile apps.";
 
 export const metadata: Metadata = {
   title: "Contact Us",

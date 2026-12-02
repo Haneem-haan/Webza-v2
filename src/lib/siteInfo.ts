@@ -7,9 +7,9 @@ import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const STUDIO = {
   name: "Webza",
-  tagline: "Digital Creative Studio",
+  tagline: "Complete Digital Growth Partner",
   summary:
-    "Digital creative studio in Kozhikode, Kerala, India building websites, digital marketing strategies, brand identity & creative design, and e-commerce platforms for ambitious businesses.",
+    "Complete digital growth partner in Kozhikode, Kerala, India: branding & creative design, website development, digital marketing, AI automation, custom software and mobile apps, all under one roof.",
   url: SITE_URL,
   email: CONTACT_EMAIL,
   telephone: "+91 97782 38201",
@@ -32,39 +32,146 @@ export const SOCIAL_PROFILES = {
   googleBusiness: "https://www.google.com/search?kgmid=/g/11w8fx4wkc",
 } as const;
 
-export const SERVICES = [
+export interface ServiceCategory {
+  slug: string;
+  number: string;
+  name: string;
+  /** Short label for compact UI such as the footer and nav chips. */
+  shortName: string;
+  description: string;
+  items: readonly string[];
+}
+
+export const SERVICES_INTRO = {
+  title: "Complete Digital Solutions. From Brand Creation to Business Growth.",
+  lead: "We help businesses build, launch, automate and grow with complete digital solutions under one roof.",
+} as const;
+
+export const SERVICES_CLOSING = {
+  title: "Your Complete Digital Growth Partner.",
+  body: "From building your brand identity to developing powerful digital platforms, driving targeted traffic and automating business operations, Webza Infotech brings everything together to accelerate your business growth.",
+  motto: "One Team. Every Digital Solution. Complete Business Growth.",
+} as const;
+
+export const SERVICES: readonly ServiceCategory[] = [
   {
-    slug: "web-development",
-    name: "Web Development",
+    slug: "branding-creative-design",
+    number: "01",
+    name: "Branding & Creative Design",
+    shortName: "Branding & Design",
     description:
-      "Fast, responsive websites that deliver results and create meaningful digital experiences.",
+      "Brand identities and creative assets that make your business recognisable, consistent and memorable everywhere it shows up.",
+    items: [
+      "Logo Design & Brand Identity",
+      "Brand Guidelines & Brand Kit",
+      "Colour Palette & Typography",
+      "Business Stationery Design",
+      "Social Media Creatives & Posters",
+      "Brochures, Flyers & Marketing Collaterals",
+      "Packaging & Promotional Designs",
+    ],
   },
   {
-    slug: "digital-marketing",
-    name: "Digital Marketing Strategies",
+    slug: "website-development",
+    number: "02",
+    name: "Website Development",
+    shortName: "Website Development",
     description:
-      "Data-driven marketing strategies that help ambitious brands reach the right audience and grow.",
+      "Fast, responsive websites and online stores built to look sharp, load quickly and turn visitors into customers.",
+    items: [
+      "Business & Corporate Websites",
+      "Dynamic Website Development",
+      "E-commerce Website Development",
+      "WordPress & Shopify Development",
+      "Custom Website Development",
+      "Landing Page Development",
+      "Website Maintenance & Support",
+    ],
   },
   {
-    slug: "creative-design",
-    name: "Creative Design Service",
+    slug: "digital-marketing-growth",
+    number: "03",
+    name: "Digital Marketing & Growth",
+    shortName: "Digital Marketing",
     description:
-      "Visual identities and creative experiences designed to make your brand stand out.",
+      "SEO, social media and paid campaigns that bring the right people to your business and measure every result.",
+    items: [
+      "Search Engine Optimization (SEO)",
+      "Local SEO & Technical SEO",
+      "AI Search Optimization (AEO & GEO)",
+      "Social Media Marketing & Management",
+      "Performance Marketing",
+      "Meta Ads (Facebook & Instagram)",
+      "Google Ads & YouTube Ads",
+      "LinkedIn Advertising",
+      "Lead Generation & Conversion Optimization",
+      "Analytics & Conversion Tracking",
+      "Content Strategy & Marketing",
+    ],
   },
   {
-    slug: "e-commerce",
-    name: "E-Commerce",
+    slug: "ai-automation",
+    number: "04",
+    name: "AI Automation & Integration",
+    shortName: "AI Automation",
     description:
-      "Conversion-focused digital storefronts designed for modern brands.",
+      "AI chatbots, WhatsApp flows and automated workflows that save time, answer customers instantly and cut manual work.",
+    items: [
+      "AI-Powered Business Automation",
+      "Workflow Automation",
+      "AI Chatbots & Virtual Assistants",
+      "WhatsApp Automation",
+      "CRM & Lead Management Automation",
+      "AI Tool Integration",
+      "Business Process Automation",
+    ],
   },
-] as const;
+  {
+    slug: "custom-software",
+    number: "05",
+    name: "Custom Software & Dashboard Development",
+    shortName: "Software & Dashboards",
+    description:
+      "Custom software, CRMs and dashboards built around how your business actually runs, so your team works from one clear system.",
+    items: [
+      "Custom Software Development",
+      "Business Management Systems",
+      "Custom Admin Dashboards",
+      "CRM & ERP Solutions",
+      "Data Analytics Dashboards",
+      "API Development & Integration",
+    ],
+  },
+  {
+    slug: "mobile-app-development",
+    number: "06",
+    name: "Mobile App Development",
+    shortName: "Mobile Apps",
+    description:
+      "Android, iOS and cross-platform apps that put your business in your customers' pockets.",
+    items: [
+      "Android Application Development",
+      "iOS Application Development",
+      "Cross-Platform App Development",
+      "Business & E-commerce Apps",
+      "Custom Mobile App Solutions",
+      "App Maintenance & Support",
+    ],
+  },
+];
 
 export const KEY_PAGES = [
   {
     path: "/",
     name: "Home",
     description:
-      "Overview of Webza's studio services, featured work, workflow process, and client testimonials.",
+      "Overview of Webza's services, featured work, workflow process, and client testimonials.",
+  },
+  {
+    path: "/services",
+    name: "Services",
+    description:
+      "All six service areas in detail: branding & creative design, website development, digital marketing & growth, AI automation, custom software & dashboards, and mobile apps.",
   },
   {
     path: "/about",
@@ -76,7 +183,7 @@ export const KEY_PAGES = [
     path: "/work",
     name: "Selected Work",
     description:
-      "Filterable portfolio and case studies across web development, branding, and e-commerce.",
+      "Filterable portfolio and case studies across branding, websites, e-commerce and digital products.",
   },
   {
     path: "/contact",

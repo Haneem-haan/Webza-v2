@@ -23,10 +23,10 @@ export default function AboutHero() {
           </h1>
 
           <p className={styles.heroLead}>
-            We are a creative engineering and brand studio. We build at the
-            intersection of high-performance web engineering, strategic UI/UX
-            architecture, and iconic digital identities for companies determined
-            to stand out.
+            We are your complete digital growth partner. One team that builds
+            your brand, websites and apps, drives targeted traffic with
+            marketing, and automates your operations with AI and custom
+            software.
           </p>
 
           <div className={styles.heroActions}>
@@ -74,8 +74,8 @@ export default function AboutHero() {
               <div className={styles.highlightItem}>
                 <span className={styles.highlightNumber}>03</span>
                 <span className={styles.highlightText}>
-                  <strong>End-to-End Delivery:</strong> From conceptual brand
-                  identity to live production deployment.
+                  <strong>End-to-End Delivery:</strong> From brand identity to
+                  websites, marketing, AI automation and apps, all under one roof.
                 </span>
               </div>
             </div>

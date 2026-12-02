@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Webza Digital Creative Studio.",
+  description: "Privacy Policy for Webza Infotech.",
 };
 
 export default function PrivacyPolicy() {

@@ -1,6 +1,12 @@
 import { getPublishedProjectsSafe } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
-import { KEY_PAGES, SERVICES, STUDIO } from "@/lib/siteInfo";
+import {
+  KEY_PAGES,
+  SERVICES,
+  SERVICES_CLOSING,
+  SERVICES_INTRO,
+  STUDIO,
+} from "@/lib/siteInfo";
 
 export { KEY_PAGES, SERVICES, STUDIO };
 
@@ -35,7 +41,7 @@ export async function getCaseStudies(): Promise<CaseStudySummary[]> {
 function caseStudyLines(caseStudies: CaseStudySummary[]): string[] {
   if (caseStudies.length === 0) {
     return [
-      `- [Selected Work Gallery](${SITE_URL}/work): Portfolio of client branding, web design, and development case studies.`,
+      `- [Selected Work Gallery](${SITE_URL}/work): Portfolio of client branding, website and digital product case studies.`,
     ];
   }
   return caseStudies.map((study) => {
@@ -61,7 +67,12 @@ export async function buildLlmsTxt(): Promise<string> {
     `- Co-Founders: ${STUDIO.founders.map((f) => `${f.name} (${f.role})`).join(", ")}`,
     "",
     "## Core Services",
-    ...SERVICES.map((s) => `- **${s.name}**: ${s.description}`),
+    `${SERVICES_INTRO.lead} Full details: ${SITE_URL}/services`,
+    "",
+    ...SERVICES.map(
+      (s) =>
+        `- **[${s.name}](${SITE_URL}/services#${s.slug})**: ${s.description} Includes: ${s.items.join("; ")}.`
+    ),
     "",
     "## Key Pages",
     ...KEY_PAGES.map(
@@ -88,11 +99,26 @@ export async function buildHomepageMarkdown(): Promise<string> {
     "",
     `> ${STUDIO.summary}`,
     "",
-    "We build digital experiences that help brands grow, stand out and succeed online.",
+    SERVICES_INTRO.lead,
     "",
     "## Services",
     "",
-    ...SERVICES.flatMap((s) => [`### ${s.name}`, "", s.description, ""]),
+    ...SERVICES.flatMap((s) => [
+      `### ${s.number}. ${s.name}`,
+      "",
+      s.description,
+      "",
+      ...s.items.map((item) => `- ${item}`),
+      "",
+    ]),
+    `### ${SERVICES_CLOSING.title}`,
+    "",
+    SERVICES_CLOSING.body,
+    "",
+    `**${SERVICES_CLOSING.motto}**`,
+    "",
+    `Full service details: [${SITE_URL}/services](${SITE_URL}/services)`,
+    "",
     "## Selected Work",
     "",
     ...caseStudyLines(caseStudies),
