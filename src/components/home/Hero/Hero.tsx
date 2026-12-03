@@ -14,16 +14,15 @@ export default function Hero() {
     const video = videoRef.current;
     if (!video) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isDesktopViewport = window.matchMedia("(min-width: 768px)").matches;
+    // The hero animation is part of the brand, so it always plays on desktop
+    // and phones, even when the OS has "reduce motion" turned on. Only
+    // visitors who turned on data-saver keep the still poster (~12 MB video).
     const saveData = Boolean(
       (navigator as Navigator & { connection?: { saveData?: boolean } })
         .connection?.saveData
     );
 
-    if (prefersReducedMotion || !isDesktopViewport || saveData) {
+    if (saveData) {
       return;
     }
 
