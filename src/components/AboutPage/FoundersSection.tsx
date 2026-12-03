@@ -38,7 +38,7 @@ export const founders: Founder[] = [
       "AI Solutions",
       "Performance & Systems",
     ],
-    // photoUrl: "/images/team/haneem.jpg", // Add your photo here when ready
+    photoUrl: "/images/team/haneem.webp",
     socials: {
       linkedin: "https://www.linkedin.com/in/haneem",
       github: "https://github.com",
@@ -58,7 +58,7 @@ export const founders: Founder[] = [
       "UI/UX Architecture",
       "Design Systems",
     ],
-    // photoUrl: "/images/team/fazih.jpg", // Add your photo here when ready
+    photoUrl: "/images/team/fazih.webp",
     socials: {
       linkedin: "https://www.linkedin.com/in/fazih",
       twitter: "https://x.com",
@@ -117,13 +117,15 @@ export default function FoundersSection() {
               {/* Portrait Showcase */}
               <div className={styles.portraitWrap}>
                 {founder.photoUrl ? (
-                  <div className={styles.portraitPlaceholder}>
+                  <div
+                    className={`${styles.portraitPlaceholder} ${styles.portraitPhoto}`}
+                  >
                     <Image
                       src={founder.photoUrl}
                       alt={`${founder.name} — ${founder.role}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
-                      className="object-cover"
+                      className={styles.portraitImage}
                     />
                     <span className={styles.portraitBadge}>
                       {founder.designation}
