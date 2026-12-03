@@ -860,3 +860,114 @@
   justify-content: center;
   margin-top: 40px;
 }
+
+// =====================================================
+// SWIPE RAILS: Founders and Philosophy (≤768px)
+// become horizontal, snap-scrolling rails so the page stays short.
+// Desktop keeps the grids above untouched.
+// =====================================================
+.foundersDots,
+.philosophyDots {
+  display: none;
+}
+
+@mixin swipe-rail($gutter) {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  max-width: none;
+  margin: 0 (-$gutter);
+  padding: 10px $gutter 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: $gutter;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+// Tablet landscape: three slim columns fit, so no rail is needed.
+@media (min-width: 769px) and (max-width: 1024px) {
+  .foundersGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: none;
+  }
+
+  .founderBody {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .foundersSection {
+    padding: 56px 0 48px;
+  }
+
+  .foundersDots {
+    display: flex;
+  }
+
+  .founderFocusTags {
+    display: none;
+  }
+
+  // Touch screens: no lift on tap, it fights the swipe.
+  .founderCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .foundersSection .sectionHeaderCenter,
+  .philosophySection .sectionHeaderCenter {
+    margin-bottom: 26px;
+  }
+
+  .foundersGrid {
+    @include swipe-rail($padding-mobile);
+
+    > * {
+      flex: 0 0 min(84%, 400px);
+    }
+  }
+
+  .portraitWrap {
+    aspect-ratio: 1 / 1;
+    padding: 12px 12px 0;
+  }
+
+  .founderBody {
+    padding: 18px 18px 20px;
+  }
+
+  .founderBio {
+    margin-bottom: 16px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .philosophySection {
+    padding: 56px 0 48px;
+  }
+
+  .philosophyGrid {
+    @include swipe-rail($padding-mobile);
+
+    > * {
+      flex: 0 0 min(80%, 320px);
+    }
+  }
+
+  .philosophyDots {
+    display: flex;
+  }
+}

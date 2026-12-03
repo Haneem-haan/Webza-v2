@@ -1,3 +1,4 @@
+import SwipeRail from "./SwipeRail";
 import styles from "./AboutPage.module.scss";
 
 interface Pillar {
@@ -69,7 +70,12 @@ export default function AboutPhilosophy() {
           </p>
         </div>
 
-        <div className={styles.philosophyGrid}>
+        <SwipeRail
+          className={styles.philosophyGrid}
+          dotsClassName={styles.philosophyDots}
+          label="Our core pillars"
+          itemLabels={pillars.map((pillar) => pillar.title)}
+        >
           {pillars.map((pillar) => (
             <div key={pillar.number} className={styles.philosophyCard}>
               <div className={styles.cardTopRow}>
@@ -80,7 +86,7 @@ export default function AboutPhilosophy() {
               <p className={styles.cardDescription}>{pillar.description}</p>
             </div>
           ))}
-        </div>
+        </SwipeRail>
       </div>
     </section>
   );

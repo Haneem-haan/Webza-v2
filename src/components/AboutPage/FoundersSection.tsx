@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SwipeRail from "./SwipeRail";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -38,7 +39,7 @@ export const founders: Founder[] = [
       "AI Solutions",
       "Performance & Systems",
     ],
-    photoUrl: "/images/team/haneem.webp",
+    photoUrl: "/images/team/haneem-portrait.webp",
     socials: {
       linkedin: "https://www.linkedin.com/in/haneem",
       github: "https://github.com",
@@ -111,7 +112,12 @@ export default function FoundersSection() {
           </p>
         </div>
 
-        <div className={styles.foundersGrid}>
+        <SwipeRail
+          className={styles.foundersGrid}
+          dotsClassName={styles.foundersDots}
+          label="Founders"
+          itemLabels={founders.map((founder) => founder.name)}
+        >
           {founders.map((founder) => (
             <article key={founder.id} className={styles.founderCard}>
               {/* Portrait Showcase */}
@@ -124,7 +130,7 @@ export default function FoundersSection() {
                       src={founder.photoUrl}
                       alt={`${founder.name} — ${founder.role}`}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+                      sizes="(max-width: 1024px) 400px, 33vw"
                       className={styles.portraitImage}
                     />
                     <span className={styles.portraitBadge}>
@@ -220,7 +226,7 @@ export default function FoundersSection() {
               </div>
             </article>
           ))}
-        </div>
+        </SwipeRail>
       </div>
     </section>
   );
