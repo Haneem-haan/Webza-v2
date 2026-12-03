@@ -3,8 +3,10 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
-import type { ManagedProject, Project } from "@/types/project";
+import type { CaseStudy, ManagedProject, Project } from "@/types/project";
 import { getMysqlPool } from "@/lib/mysql";
+import { CASE_STUDIES, getCaseStudy } from "@/lib/caseStudies";
+import { SERVICES } from "@/lib/siteInfo";
 import {
   sanitizeExternalHttpUrl,
   type ProjectFields,
@@ -111,7 +113,7 @@ function toManagedProject(row: ProjectRow): ManagedProject {
 const projectColumns =
   "id, title, category, categories, description, image_url, image_public_id, client, year, live_url, gallery, is_published, sort_order, created_at";
 
-export async function getPublishedProjects(): Promise<Project[]> {
+async function getDatabaseProjects(): Promise<Project[]> {
   const [rows] = await getMysqlPool().execute<ProjectRow[]>(
     `SELECT ${projectColumns}
      FROM projects
@@ -122,13 +124,59 @@ export async function getPublishedProjects(): Promise<Project[]> {
   return rows.map(toProject);
 }
 
-/** Fetches published projects cleanly without failing SSR or build routes when the database is unavailable. */
-export async function getPublishedProjectsSafe(): Promise<Project[] | undefined> {
+function serviceName(slug: string): string {
+  return SERVICES.find((service) => service.slug === slug)?.shortName ?? slug;
+}
+
+/** Turns a code-defined case study into the shared Project card shape. */
+export function caseStudyToProject(study: CaseStudy): Project {
+  const categories = study.services.map(serviceName);
+  return {
+    id: `case-${study.slug}`,
+    slug: study.slug,
+    title: study.client,
+    category: study.industry,
+    image: study.cover.src,
+    categories,
+    description: study.summary,
+    client: study.client,
+    industry: study.industry,
+    services: categories,
+    year: study.year,
+    liveUrl: study.liveUrl,
+    deliverables: study.deliverables,
+    gallery: [study.cover.src],
+    subtitle: study.subtitle,
+    location: study.location,
+    accent: study.accent,
+    hasCaseStudy: true,
+  };
+}
+
+/** Case studies first (in the order they are written), then admin projects. */
+function mergePortfolio(databaseProjects: Project[]): Project[] {
+  const studies = CASE_STUDIES.map(caseStudyToProject);
+  const taken = new Set(studies.map((project) => project.slug));
+  return [
+    ...studies,
+    ...databaseProjects.filter((project) => !taken.has(project.slug)),
+  ];
+}
+
+export async function getPublishedProjects(): Promise<Project[]> {
+  return mergePortfolio(await getDatabaseProjects());
+}
+
+/**
+ * Fetches published projects without failing SSR or build routes when the
+ * database is unavailable: case studies still render on their own.
+ */
+export async function getPublishedProjectsSafe(): Promise<Project[]> {
   try {
     return await getPublishedProjects();
   } catch (error) {
     console.error("Failed to load published projects.", error);
-    return undefined;
+    return mergePortfolio([]);
   }
 }
 
@@ -142,14 +190,38 @@ export function revalidatePublicProjectPaths(): void {
   revalidatePath("/index.md");
 }
 
+export interface PortfolioLink {
+  slug: string;
+  title: string;
+  category: string;
+  image: string;
+  subtitle?: string;
+  accent?: string;
+}
+
+function toPortfolioLink(project: Project): PortfolioLink {
+  return {
+    slug: project.slug,
+    title: project.title,
+    category: project.category,
+    image: project.image,
+    subtitle: project.subtitle,
+    accent: project.accent,
+  };
+}
+
 export async function getPublishedProjectBySlug(
   slugOrId: string
 ): Promise<{
   project: Project;
-  nextProject: { slug: string; title: string; category: string; image: string } | null;
-  prevProject: { slug: string; title: string; category: string; image: string } | null;
+  caseStudy: CaseStudy | null;
+  /** 1-based position in the portfolio and the portfolio size. */
+  index: number;
+  total: number;
+  nextProject: PortfolioLink | null;
+  prevProject: PortfolioLink | null;
 } | null> {
-  const projects = await getPublishedProjects();
+  const projects = await getPublishedProjectsSafe();
   const normalized = slugOrId.toLowerCase().trim();
 
   const index = projects.findIndex(
@@ -168,22 +240,11 @@ export async function getPublishedProjectBySlug(
 
   return {
     project,
-    nextProject: nextProject
-      ? {
-          slug: nextProject.slug,
-          title: nextProject.title,
-          category: nextProject.category,
-          image: nextProject.image,
-        }
-      : null,
-    prevProject: prevProject
-      ? {
-          slug: prevProject.slug,
-          title: prevProject.title,
-          category: prevProject.category,
-          image: prevProject.image,
-        }
-      : null,
+    caseStudy: project.hasCaseStudy ? getCaseStudy(project.slug) ?? null : null,
+    index: index + 1,
+    total: projects.length,
+    nextProject: nextProject ? toPortfolioLink(nextProject) : null,
+    prevProject: prevProject ? toPortfolioLink(prevProject) : null,
   };
 }
 

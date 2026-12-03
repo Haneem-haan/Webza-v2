@@ -7,7 +7,10 @@ import ContactModalProvider from "@/components/layout/ContactModalProvider";
 import CTA from "@/components/CTA/CTA";
 import Footer from "@/components/Footer/Footer";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
+import CaseStudyView from "@/components/CaseStudy/CaseStudyView";
 import { getPublishedProjectBySlug } from "@/lib/projects";
+import { CASE_STUDIES } from "@/lib/caseStudies";
+import type { CaseStudy } from "@/types/project";
 import { sanitizeExternalHttpUrl } from "@/lib/project-validation";
 import { SITE_URL } from "@/lib/site";
 import styles from "./project.module.scss";
@@ -28,7 +31,30 @@ export async function generateMetadata({
     };
   }
 
-  const { project } = data;
+  const { project, caseStudy } = data;
+
+  if (caseStudy) {
+    const description = `${caseStudy.subtitle} ${caseStudy.summary}`;
+    const image = `${SITE_URL}${caseStudy.cover.src}`;
+    return {
+      title: `${caseStudy.client} — Case Study`,
+      description,
+      alternates: { canonical: `${SITE_URL}/work/${caseStudy.slug}` },
+      openGraph: {
+        type: "article",
+        title: `${caseStudy.client} — Case Study | Webza`,
+        description,
+        url: `${SITE_URL}/work/${caseStudy.slug}`,
+        images: [{ url: image, width: 1440, height: 900, alt: caseStudy.cover.alt }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${caseStudy.client} — Case Study | Webza`,
+        description,
+        images: [image],
+      },
+    };
+  }
 
   return {
     title: `${project.title} — Case Study`,
@@ -56,6 +82,59 @@ export async function generateMetadata({
   };
 }
 
+export const revalidate = 60;
+
+/** Case studies live in code, so their pages can be pre-rendered. */
+export function generateStaticParams() {
+  return CASE_STUDIES.map((study) => ({ slug: study.slug }));
+}
+
+function buildCaseStudyJsonLd(study: CaseStudy) {
+  const url = `${SITE_URL}/work/${study.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#case-study`,
+        name: `${study.client} — Case Study`,
+        headline: study.subtitle,
+        description: study.summary,
+        url,
+        image: `${SITE_URL}${study.cover.src}`,
+        genre: study.industry,
+        keywords: study.deliverables.join(", "),
+        dateCreated: study.year,
+        locationCreated: study.location,
+        creator: { "@id": `${SITE_URL}/#organization` },
+        about: {
+          "@type": "Organization",
+          name: study.client,
+          url: study.liveUrl,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: study.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/work` },
+          { "@type": "ListItem", position: 3, name: study.client, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const data = await getPublishedProjectBySlug(slug);
@@ -64,7 +143,34 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
     notFound();
   }
 
-  const { project, nextProject } = data;
+  const { project, nextProject, caseStudy } = data;
+
+  if (caseStudy) {
+    return (
+      <ContactModalProvider>
+        <Navbar />
+        <main id="main-content">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildCaseStudyJsonLd(caseStudy)).replace(
+                /</g,
+                "\\u003c"
+              ),
+            }}
+          />
+          <CaseStudyView
+            study={caseStudy}
+            index={data.index}
+            total={data.total}
+            nextProject={nextProject}
+          />
+          <CTA />
+          <Footer />
+        </main>
+      </ContactModalProvider>
+    );
+  }
   const safeLiveUrl = sanitizeExternalHttpUrl(project.liveUrl);
   const galleryImages =
     project.gallery && project.gallery.length > 0

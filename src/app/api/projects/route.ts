@@ -1,14 +1,8 @@
-import { getPublishedProjects } from "@/lib/projects";
+import { getPublishedProjectsSafe } from "@/lib/projects";
 
 export async function GET() {
-  try {
-    const projects = await getPublishedProjects();
-    return Response.json({ projects });
-  } catch (error) {
-    console.error("Failed to load published projects.", error);
-    return Response.json(
-      { error: "Projects are currently unavailable." },
-      { status: 500 }
-    );
-  }
+  // Case studies live in code, so this always returns at least those even
+  // when the database is unreachable.
+  const projects = await getPublishedProjectsSafe();
+  return Response.json({ projects });
 }
