@@ -15,14 +15,14 @@ const PAGE_URL = `${SITE_URL}/services`;
 const TOTAL_SERVICES = SERVICES.reduce((sum, s) => sum + s.items.length, 0);
 
 const description =
-  "Branding & creative design, website development, digital marketing & growth, AI automation, custom software & dashboards, and mobile apps. Complete digital solutions from Webza, a remote-first team based in Kerala, India.";
+  "Digital marketing, SEO, website development, branding, AI automation, custom software and mobile apps in Kerala. Complete digital solutions from Webza, one remote-first team.";
 
 export const metadata: Metadata = {
-  title: "Services — Complete Digital Solutions",
+  title: "Digital Marketing, Web & Branding Services in Kerala",
   description,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Services — Complete Digital Solutions | Webza",
+    title: "Digital Marketing, Web & Branding Services in Kerala | Webza",
     description,
     url: PAGE_URL,
   },
@@ -163,6 +163,10 @@ export default function ServicesPage() {
                 </ul>
 
                 <div className={styles.categoryFooter}>
+                  <Link href={`/services/${service.slug}`} className={styles.primaryBtn}>
+                    <span>Explore {service.shortName}</span>
+                    <ArrowUpRight size={13} strokeWidth={2} />
+                  </Link>
                   <StartProjectButton
                     variant="ghost"
                     label={`Discuss ${service.shortName}`}

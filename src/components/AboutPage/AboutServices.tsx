@@ -31,7 +31,7 @@ export default function AboutServices() {
           {SERVICES.map((service) => (
             <li key={service.slug}>
               <Link
-                href={`/services#${service.slug}`}
+                href={`/services/${service.slug}`}
                 className={styles.serviceRow}
               >
                 <span className={styles.serviceRowNum}>{service.number}</span>

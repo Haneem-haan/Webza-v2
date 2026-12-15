@@ -136,7 +136,7 @@ export default function Services() {
                 }`}
               >
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className={styles.cardLink}
                   aria-label={`${service.name}: ${service.items.length} services. View details`}
                 >

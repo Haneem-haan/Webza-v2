@@ -6,10 +6,22 @@ export function serviceId(slug: string): string {
   return `${SITE_URL}/#service-${slug}`;
 }
 
-/** Public URL of a service category on the services page. */
-export function serviceUrl(slug: string): string {
-  return `${SITE_URL}/services#${slug}`;
+/** Site-relative path of a service category's landing page. */
+export function servicePath(slug: string): string {
+  return `/services/${slug}`;
 }
+
+/** Public URL of a service category's landing page. */
+export function serviceUrl(slug: string): string {
+  return `${SITE_URL}${servicePath(slug)}`;
+}
+
+/** Where we work: Kerala first, then the rest of India and remote clients. */
+export const AREA_SERVED = [
+  { "@type": "State", name: "Kerala", containedInPlace: { "@type": "Country", name: "India" } },
+  { "@type": "Country", name: "India" },
+  "Worldwide",
+];
 
 /** schema.org Service nodes, one per category, each listing its sub-services. */
 export function buildServiceNodes() {
@@ -22,7 +34,7 @@ export function buildServiceNodes() {
     serviceType: service.name,
     description: service.description,
     provider,
-    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+    areaServed: AREA_SERVED,
     url: serviceUrl(service.slug),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

@@ -13,16 +13,16 @@ import { SITE_URL } from "@/lib/site";
 import styles from "@/components/AboutPage/AboutPage.module.scss";
 
 export const metadata: Metadata = {
-  title: "About Us — The Webza Way of Crafting",
+  title: "About Webza — Digital Agency from Kerala",
   description:
-    "Meet Webza, your remote-first, complete digital growth partner: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
+    "Meet Webza, a remote-first digital marketing, branding and web development agency from Kerala: our philosophy, how we work and the three co-founders behind it.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "About Us — The Webza Way of Crafting | Webza",
+    title: "About Webza — Digital Agency from Kerala | Webza",
     description:
-      "Meet Webza, your remote-first, complete digital growth partner: our philosophy, what we do across branding, websites, marketing, AI automation, software and apps, and the three co-founders behind it.",
+      "Meet Webza, a remote-first digital marketing, branding and web development agency from Kerala: our philosophy, how we work and the three co-founders behind it.",
     url: `${SITE_URL}/about`,
   },
 };

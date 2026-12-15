@@ -11,16 +11,16 @@ import styles from "./work.module.scss";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Selected Work",
+  title: "Our Work — Websites & Digital Marketing for Kerala Brands",
   description:
-    "Explore selected branding, web design, development, and digital experiences by Webza.",
+    "Websites, branding and digital marketing case studies from Webza, a Kerala agency: real projects for real estate, spice, restaurant and wellness brands.",
   alternates: {
     canonical: `${SITE_URL}/work`,
   },
   openGraph: {
-    title: "Selected Work | Webza",
+    title: "Our Work — Websites & Digital Marketing for Kerala Brands | Webza",
     description:
-      "Explore selected branding, web design, development, and digital experiences by Webza.",
+      "Websites, branding and digital marketing case studies from Webza, a Kerala agency: real projects for real estate, spice, restaurant and wellness brands.",
     url: `${SITE_URL}/work`,
   },
 };

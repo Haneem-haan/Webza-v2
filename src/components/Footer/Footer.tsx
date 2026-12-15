@@ -143,7 +143,7 @@ export default function Footer() {
 
             <nav aria-label="Footer services">
               {SERVICES.map((service) => (
-                <Link key={service.slug} href={`/services#${service.slug}`}>
+                <Link key={service.slug} href={`/services/${service.slug}`}>
                   {service.shortName}
                 </Link>
               ))}

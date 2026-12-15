@@ -4,6 +4,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import WebMcpTools from "@/components/agents/WebMcpTools";
 import { SITE_URL } from "@/lib/site";
 import { SERVICES, SOCIAL_PROFILES, STUDIO } from "@/lib/siteInfo";
+import { AREA_SERVED } from "@/lib/serviceSchema";
 import "../styles/globals.scss";
 
 const epilogue = Epilogue({
@@ -23,12 +24,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Webza — Complete Digital Growth Partner",
+    default: "Webza — Digital Marketing & Web Design Agency in Kerala",
     template: "%s | Webza",
   },
   description:
-    "Webza Infotech is a remote-first, complete digital growth partner based in Kerala, India: branding & creative design, website development, digital marketing & SEO, AI automation, custom software and mobile apps.",
+    "Webza Infotech is a digital marketing, branding and website development agency in Kerala. SEO, social media, ads, websites, e-commerce, AI automation, software and apps from one remote-first team.",
   keywords: [
+    "digital marketing agency in Kerala",
+    "marketing agency Kerala",
+    "website development company in Kerala",
+    "web design company Kerala",
+    "branding agency Kerala",
+    "SEO company Kerala",
     "digital agency Kerala",
     "remote digital agency",
     "branding and logo design",
@@ -58,9 +65,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Webza — Complete Digital Growth Partner",
+    title: "Webza — Digital Marketing & Web Design Agency in Kerala",
     description:
-      "Branding, websites, marketing, AI automation, software and apps. One team for complete business growth.",
+      "Digital marketing, branding, websites, AI automation, software and apps. One Kerala team for complete business growth.",
     url: SITE_URL,
     siteName: "Webza",
     locale: "en_US",
@@ -76,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webza — Complete Digital Growth Partner",
+    title: "Webza — Digital Marketing & Web Design Agency in Kerala",
     description:
-      "Branding, websites, marketing, AI automation, software and apps. One team for complete business growth.",
+      "Digital marketing, branding, websites, AI automation, software and apps. One Kerala team for complete business growth.",
     images: ["/link-preview-og-1200x630.png"],
   },
   manifest: "/site.webmanifest",
@@ -162,7 +169,7 @@ const jsonLd = {
       telephone: STUDIO.telephone,
       email: STUDIO.email,
       address: postalAddress,
-      areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+      areaServed: AREA_SERVED,
       parentOrganization: { "@id": ORG_ID },
       sameAs,
       hasOfferCatalog: {

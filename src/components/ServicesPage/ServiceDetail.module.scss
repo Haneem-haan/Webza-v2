@@ -1,0 +1,368 @@
+@use "../../styles/variables" as *;
+
+/* =====================================================
+   WEBZA — SERVICE DETAIL PAGE (/services/[slug])
+===================================================== */
+
+.hero {
+  padding: clamp(40px, 8vw, 120px) 0 clamp(48px, 7vw, 96px);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: rgba(245, 245, 245, 0.5);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(245, 245, 245, 0.8);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+  }
+}
+
+/* ---------- Sections: label column + content column ---------- */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 3fr;
+  gap: 24px 48px;
+  padding: clamp(40px, 6vw, 72px) 0;
+  border-top: 1px solid $color-border;
+
+  @media (max-width: $breakpoint-laptop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.label {
+  margin: 0;
+  color: $color-accent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.prose {
+  max-width: 68ch;
+  color: rgba(245, 245, 245, 0.78);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.75;
+
+  p {
+    margin: 0;
+  }
+
+  p + p,
+  p + ul,
+  ul + p {
+    margin-top: 18px;
+  }
+}
+
+.factorList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 22px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.7em;
+      left: 0;
+      width: 8px;
+      height: 1px;
+      background: $color-accent;
+    }
+  }
+}
+
+/* ---------- Outcome cards ---------- */
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-large;
+  background: rgba(255, 255, 255, 0.02);
+
+  h3 {
+    margin: 0 0 10px;
+    color: #f5f5f5;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(245, 245, 245, 0.66);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+}
+
+/* ---------- Included chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 10px 16px;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    color: rgba(245, 245, 245, 0.85);
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Process ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+
+  @media (max-width: $breakpoint-laptop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    padding-top: 18px;
+    border-top: 1px solid rgba(250, 204, 21, 0.4);
+  }
+
+  h3 {
+    margin: 10px 0 8px;
+    color: #f5f5f5;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(245, 245, 245, 0.62);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+}
+
+.stepNum {
+  color: $color-accent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Related work ---------- */
+
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.workCard {
+  display: block;
+  overflow: hidden;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-large;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color $transition-fast;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent;
+  }
+}
+
+.workImage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.workMeta {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+
+  strong {
+    font-weight: 500;
+  }
+
+  span {
+    color: rgba(245, 245, 245, 0.55);
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.faqList {
+  border-top: 1px solid $color-border-soft;
+}
+
+.faq {
+  border-bottom: 1px solid $color-border-soft;
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 4px;
+    }
+  }
+
+  h3 {
+    margin: 0;
+    color: #f5f5f5;
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    font-weight: 400;
+  }
+
+  p {
+    max-width: 68ch;
+    margin: 0;
+    padding: 0 0 24px;
+    color: rgba(245, 245, 245, 0.7);
+    line-height: 1.7;
+  }
+
+  &[open] .faqIcon::after {
+    transform: rotate(0deg);
+  }
+}
+
+.faqIcon {
+  position: relative;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 1.5px;
+    background: $color-accent;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+    transition: transform 0.25s ease;
+  }
+}
+
+/* ---------- Related services ---------- */
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.relatedCard {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-large;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color $transition-fast;
+
+  strong {
+    font-weight: 500;
+  }
+
+  span:last-of-type {
+    color: rgba(245, 245, 245, 0.6);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  svg {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: rgba(245, 245, 245, 0.5);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent;
+
+    svg {
+      color: $color-accent;
+    }
+  }
+}

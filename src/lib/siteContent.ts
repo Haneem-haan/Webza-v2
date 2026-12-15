@@ -71,7 +71,7 @@ export async function buildLlmsTxt(): Promise<string> {
     "",
     ...SERVICES.map(
       (s) =>
-        `- **[${s.name}](${SITE_URL}/services#${s.slug})**: ${s.description} Includes: ${s.items.join("; ")}.`
+        `- **[${s.name}](${SITE_URL}/services/${s.slug})**: ${s.description} Includes: ${s.items.join("; ")}.`
     ),
     "",
     "## Key Pages",

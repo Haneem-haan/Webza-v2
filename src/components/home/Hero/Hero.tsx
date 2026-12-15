@@ -16,7 +16,7 @@ export default function Hero() {
 
     // The hero animation is part of the brand, so it always plays on desktop
     // and phones, even when the OS has "reduce motion" turned on. Only
-    // visitors who turned on data-saver keep the still poster (~12 MB video).
+    // visitors who turned on data-saver keep the still poster.
     const saveData = Boolean(
       (navigator as Navigator & { connection?: { saveData?: boolean } })
         .connection?.saveData
@@ -31,7 +31,11 @@ export default function Hero() {
       if (cancelled || !videoRef.current) return;
       const el = videoRef.current;
       if (!el.getAttribute("src")) {
-        el.src = "/videos/hero.mp4";
+        // 4K master is far too heavy; phones get a 960px cut (~0.8 MB),
+        // larger screens a 1080p cut (~2.7 MB).
+        el.src = window.matchMedia("(max-width: 768px)").matches
+          ? "/videos/hero-540.mp4"
+          : "/videos/hero-1080.mp4";
       }
       el.play().catch(() => {
         // Autoplay may be blocked by browser policy; poster stays visible.
@@ -66,14 +70,16 @@ export default function Hero() {
         ================================= */}
         <div className={styles.content}>
           {/* Eyebrow */}
-          <div className={styles.eyebrow}>
-            <span className={styles.dot} />
-            <span>DIGITAL CREATIVE STUDIO</span>
-            <span className={styles.dot} />
-          </div>
+          {/* The keyword line is the page's real H1 for search engines;
+              the big statement below keeps its look as a styled paragraph. */}
+          <h1 id="hero-title" className={styles.eyebrow}>
+            <span className={styles.dot} aria-hidden="true" />
+            <span>Digital marketing &amp; web agency in Kerala</span>
+            <span className={styles.dot} aria-hidden="true" />
+          </h1>
 
           {/* Heading */}
-          <h1 id="hero-title" className={styles.title}>
+          <p className={styles.title}>
             We build
             <br />
             digital experiences
@@ -81,7 +87,7 @@ export default function Hero() {
             that move brands
             <br />
             forward<span className={styles.accent}>.</span>
-          </h1>
+          </p>
 
           {/* Description */}
           <p className={styles.description}>
