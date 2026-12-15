@@ -13,6 +13,7 @@ export const navigation = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
+  { label: "Blog", href: "/blog" },
   { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
@@ -85,8 +86,9 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className={styles.navigation} aria-label="Main navigation">
             {navigation.map((item) => {
-              const href =
-                item.href === "#about"
+              const href = item.href.startsWith("/")
+                ? item.href
+                : item.href === "#about"
                   ? "/about"
                   : item.href === "#services"
                     ? "/services"
@@ -98,7 +100,8 @@ export default function Navbar() {
               const isActive =
                 (pathname === "/about" && item.href === "#about") ||
                 (pathname === "/work" && item.href === "#work") ||
-                (pathname === "/services" && item.href === "#services") ||
+                (pathname.startsWith("/services") && item.href === "#services") ||
+                (pathname.startsWith("/blog") && item.href === "/blog") ||
                 (pathname === "/" && activeSection === item.href);
 
               return (

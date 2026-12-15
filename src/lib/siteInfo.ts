@@ -195,6 +195,12 @@ export const KEY_PAGES = [
       "Filterable portfolio and case studies across branding, websites, e-commerce and digital products.",
   },
   {
+    path: "/blog",
+    name: "Blog",
+    description:
+      "Practical guides on digital marketing, SEO, website costs and Google Business Profile for businesses in Kerala.",
+  },
+  {
     path: "/contact",
     name: "Contact",
     description:

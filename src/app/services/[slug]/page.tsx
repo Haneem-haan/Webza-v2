@@ -12,6 +12,7 @@ import { SERVICES, STUDIO } from "@/lib/siteInfo";
 import { SERVICE_PAGES, getServicePage } from "@/lib/servicePages";
 import { AREA_SERVED, buildServiceNodes, serviceId, servicePath } from "@/lib/serviceSchema";
 import { getCaseStudy } from "@/lib/caseStudies";
+import { BLOG_POSTS } from "@/lib/blogPosts";
 import shared from "@/components/ServicesPage/ServicesPage.module.scss";
 import styles from "@/components/ServicesPage/ServiceDetail.module.scss";
 
@@ -61,6 +62,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const related = page.relatedServices
     .map((relatedSlug) => SERVICES.find((s) => s.slug === relatedSlug))
     .filter((s) => s !== undefined);
+  const reading = BLOG_POSTS.filter((post) => post.relatedServices.includes(slug)).slice(0, 3);
   const serviceNode = buildServiceNodes().find((node) => node["@id"] === serviceId(slug));
 
   const jsonLd = {
@@ -246,6 +248,23 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               ))}
             </div>
           </section>
+
+          {/* ================= READING ================= */}
+          {reading.length > 0 && (
+            <section className={styles.section} aria-labelledby="reading-title">
+              <h2 id="reading-title" className={styles.label}>Helpful guides</h2>
+              <div className={styles.relatedGrid}>
+                {reading.map((post) => (
+                  <Link key={post.slug} href={`/blog/${post.slug}`} className={styles.relatedCard}>
+                    <span className={styles.stepNum}>{post.category}</span>
+                    <strong>{post.title}</strong>
+                    <span>{post.excerpt}</span>
+                    <ArrowUpRight size={14} strokeWidth={2} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* ================= RELATED SERVICES ================= */}
           <section className={styles.section} aria-labelledby="related-title">

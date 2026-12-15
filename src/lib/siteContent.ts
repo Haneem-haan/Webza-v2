@@ -1,3 +1,4 @@
+import { BLOG_POSTS } from "@/lib/blogPosts";
 import { getPublishedProjectsSafe } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 import {
@@ -77,6 +78,11 @@ export async function buildLlmsTxt(): Promise<string> {
     "## Key Pages",
     ...KEY_PAGES.map(
       (p) => `- [${p.name}](${SITE_URL}${p.path === "/" ? "/" : p.path}): ${p.description}`
+    ),
+    "",
+    "## Guides & Articles",
+    ...BLOG_POSTS.map(
+      (post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`
     ),
     "",
     "## Published Case Studies",
