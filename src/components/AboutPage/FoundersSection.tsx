@@ -78,7 +78,7 @@ export const founders: Founder[] = [
       "Product Roadmaps",
       "Growth & Operations",
     ],
-    // photoUrl: "/images/team/sarin.jpg", // Add your photo here when ready
+    photoUrl: "/images/team/sarin.webp",
     socials: {
       linkedin: "https://www.linkedin.com/in/sarin",
       twitter: "https://x.com",
