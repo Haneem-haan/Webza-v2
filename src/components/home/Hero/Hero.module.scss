@@ -252,6 +252,10 @@
   pointer-events: none;
 }
 
+.neural {
+  display: none;
+}
+
 .video {
   width: 100%;
   height: 100%;
@@ -551,6 +555,19 @@ MOBILE
      HERO VISUAL
   ========================= */
 
+  .neural {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+  }
+
   .visual {
     position: relative;
 
@@ -571,11 +588,9 @@ MOBILE
     opacity: 1;
   }
 
+  /* Phones show the neural background instead; the box keeps its space. */
   .video {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
+    display: none;
   }
 
   /* =========================

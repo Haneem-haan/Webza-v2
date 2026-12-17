@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useContactModal } from "@/components/layout/ContactModalProvider";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import NeuralBackground from "./NeuralBackground";
 import styles from "./Hero.module.scss";
 
 export default function Hero() {
@@ -22,7 +23,10 @@ export default function Hero() {
         .connection?.saveData
     );
 
-    if (saveData) {
+    // Phones show the animated neural background instead of the video.
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    if (saveData || isMobile) {
       return;
     }
 
@@ -31,7 +35,7 @@ export default function Hero() {
       if (cancelled || !videoRef.current) return;
       const el = videoRef.current;
       if (!el.getAttribute("src")) {
-        // 4K master is far too heavy; phones get a 960px cut (~0.8 MB),
+        // 4K master is far too heavy; tablets get a 960px cut (~0.8 MB),
         // larger screens a 1080p cut (~2.7 MB).
         el.src = window.matchMedia("(max-width: 768px)").matches
           ? "/videos/hero-540.mp4"
@@ -64,6 +68,7 @@ export default function Hero() {
 
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
+      <NeuralBackground />
       <div className={styles.container}>
         {/* ================================
             LEFT CONTENT
