@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import type { ManagedProject } from "@/types/project";
+import AdminEnquiriesPanel from "./AdminEnquiriesPanel";
 import AdminManagersPanel from "./AdminManagersPanel";
 import AdminSecurityPanel from "./AdminSecurityPanel";
 import type {
@@ -14,7 +15,7 @@ import type {
 } from "./types";
 import styles from "./AdminDashboard.module.scss";
 
-type DashboardTab = "projects" | "admins" | "security";
+type DashboardTab = "enquiries" | "projects" | "admins" | "security";
 
 export default function AdminDashboard() {
   const {
@@ -22,7 +23,8 @@ export default function AdminDashboard() {
     isPending: isSessionPending,
     refetch: refetchSession,
   } = authClient.useSession();
-  const [activeTab, setActiveTab] = useState<DashboardTab>("projects");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("enquiries");
+  const [newEnquiryCount, setNewEnquiryCount] = useState(0);
   const [projects, setProjects] = useState<ManagedProject[]>([]);
   const [users, setUsers] = useState<ManagedAdminUser[]>([]);
   const [editingProject, setEditingProject] =
@@ -465,6 +467,19 @@ export default function AdminDashboard() {
         <nav className={styles.tabNav} aria-label="Dashboard sections">
           <button
             className={
+              activeTab === "enquiries" ? styles.tabActive : styles.tabButton
+            }
+            onClick={() => {
+              setActiveTab("enquiries");
+              setError("");
+              setMessage("");
+            }}
+            type="button"
+          >
+            Enquiries{newEnquiryCount > 0 ? ` (${newEnquiryCount} new)` : ""}
+          </button>
+          <button
+            className={
               activeTab === "projects" ? styles.tabActive : styles.tabButton
             }
             onClick={() => {
@@ -741,6 +756,14 @@ export default function AdminDashboard() {
               )}
             </section>
           </>
+        )}
+
+        {activeTab === "enquiries" && (
+          <AdminEnquiriesPanel
+            onError={setError}
+            onNewCount={setNewEnquiryCount}
+            onNotice={setMessage}
+          />
         )}
 
         {activeTab === "admins" && (

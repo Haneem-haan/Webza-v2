@@ -1,6 +1,6 @@
 import "server-only";
 import nodemailer from "nodemailer";
-import type { ResultSetHeader } from "mysql2/promise";
+import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { getMysqlPool } from "@/lib/mysql";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -122,4 +122,58 @@ export async function sendLeadEmail(id: number, enquiry: Enquiry): Promise<void>
     text: textBody,
     html: htmlBody,
   });
+}
+
+export const ENQUIRY_STATUSES = ["new", "contacted", "closed"] as const;
+export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
+
+export interface StoredEnquiry {
+  id: number;
+  company: string;
+  email: string;
+  phone: string | null;
+  message: string | null;
+  source: string;
+  pageUrl: string | null;
+  emailSent: boolean;
+  status: EnquiryStatus;
+  createdAt: string;
+}
+
+export async function listEnquiries(limit = 500): Promise<StoredEnquiry[]> {
+  const [rows] = await getMysqlPool().query<RowDataPacket[]>(
+    `SELECT id, company, email, phone, message, source, page_url, email_sent, status, created_at
+     FROM enquiries ORDER BY created_at DESC, id DESC LIMIT ?`,
+    [limit]
+  );
+  return rows.map((row) => ({
+    id: Number(row.id),
+    company: String(row.company),
+    email: String(row.email),
+    phone: row.phone ? String(row.phone) : null,
+    message: row.message ? String(row.message) : null,
+    source: String(row.source),
+    pageUrl: row.page_url ? String(row.page_url) : null,
+    emailSent: Boolean(row.email_sent),
+    status: (ENQUIRY_STATUSES as readonly string[]).includes(String(row.status))
+      ? (row.status as EnquiryStatus)
+      : "new",
+    createdAt: new Date(row.created_at).toISOString(),
+  }));
+}
+
+export async function updateEnquiryStatus(id: number, status: EnquiryStatus): Promise<boolean> {
+  const [result] = await getMysqlPool().execute<ResultSetHeader>(
+    "UPDATE enquiries SET status = ? WHERE id = ?",
+    [status, id]
+  );
+  return result.affectedRows > 0;
+}
+
+export async function deleteEnquiry(id: number): Promise<boolean> {
+  const [result] = await getMysqlPool().execute<ResultSetHeader>(
+    "DELETE FROM enquiries WHERE id = ?",
+    [id]
+  );
+  return result.affectedRows > 0;
 }
