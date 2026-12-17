@@ -158,7 +158,6 @@ export default function Footer() {
                   {service.shortName}
                 </Link>
               ))}
-              <Link href="/digital-marketing-agency-kochi">Digital Marketing in Kochi</Link>
             </nav>
           </div>
 

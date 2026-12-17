@@ -74,7 +74,7 @@ export default function Hero() {
               the big statement below keeps its look as a styled paragraph. */}
           <h1 id="hero-title" className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
-            <span>Digital marketing &amp; web agency in Kerala</span>
+            <span>Complete digital growth partner</span>
             <span className={styles.dot} aria-hidden="true" />
           </h1>
 
