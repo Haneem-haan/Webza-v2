@@ -155,7 +155,7 @@ export default function About() {
           {/* Right side */}
           <div className={`${styles.rightColumn} ${styles.reveal}`}>
             <p className={styles.description}>
-              Webza was born from the idea that great design and smart technology
+              Webza Infotech was born from the idea that great design and smart technology
               can transform businesses. From brand identity and websites to
               marketing, AI automation, custom software and mobile apps, we bring
               every digital solution together under one roof.

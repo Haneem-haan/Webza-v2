@@ -148,6 +148,7 @@ export default function Footer() {
                   {service.shortName}
                 </Link>
               ))}
+              <Link href="/digital-marketing-agency-kochi">Digital Marketing in Kochi</Link>
             </nav>
           </div>
 
@@ -170,7 +171,7 @@ export default function Footer() {
         ===================================================== */}
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} Webza. All rights reserved.
+            © {new Date().getFullYear()} Webza Infotech. All rights reserved.
           </p>
 
           <div className={styles.legal}>

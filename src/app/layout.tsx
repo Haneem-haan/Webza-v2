@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Epilogue } from "next/font/google";
+import { preload } from "react-dom";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import WebMcpTools from "@/components/agents/WebMcpTools";
 import { SITE_URL } from "@/lib/site";
@@ -24,8 +25,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Webza — Digital Marketing & Web Design Agency in Kerala",
-    template: "%s | Webza",
+    default: "Webza Infotech — Digital Marketing & Web Design Agency in Kerala",
+    template: "%s | Webza Infotech",
   },
   description:
     "Webza Infotech is a digital marketing, branding and website development agency in Kerala. SEO, social media, ads, websites, e-commerce, AI automation, software and apps from one remote-first team.",
@@ -51,8 +52,8 @@ export const metadata: Metadata = {
     "Webza Infotech",
   ],
   authors: [{ name: "Webza Studio", url: SITE_URL }],
-  creator: "Webza",
-  publisher: "Webza",
+  creator: "Webza Infotech",
+  publisher: "Webza Infotech",
   robots: {
     index: true,
     follow: true,
@@ -65,11 +66,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Webza — Digital Marketing & Web Design Agency in Kerala",
+    title: "Webza Infotech — Digital Marketing & Web Design Agency in Kerala",
     description:
       "Digital marketing, branding, websites, AI automation, software and apps. One Kerala team for complete business growth.",
     url: SITE_URL,
-    siteName: "Webza",
+    siteName: "Webza Infotech",
     locale: "en_US",
     type: "website",
     images: [
@@ -77,13 +78,13 @@ export const metadata: Metadata = {
         url: "/link-preview-og-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "Webza — Complete Digital Growth Partner",
+        alt: "Webza Infotech — Digital Marketing & Web Agency in Kerala",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webza — Digital Marketing & Web Design Agency in Kerala",
+    title: "Webza Infotech — Digital Marketing & Web Design Agency in Kerala",
     description:
       "Digital marketing, branding, websites, AI automation, software and apps. One Kerala team for complete business growth.",
     images: ["/link-preview-og-1200x630.png"],
@@ -127,7 +128,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: STUDIO.name,
-      alternateName: ["Webza Infotech", "Webza Studio"],
+      alternateName: ["Webza", "Webza Studio"],
       description: STUDIO.summary,
       url: SITE_URL,
       logo: {
@@ -197,19 +198,42 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // next/font's automatic preload is not emitted in this build (its font
+  // manifest comes out empty), so the Latin Epilogue file is preloaded by hand.
+  // The file name is a content hash of Google's font and only changes with it.
+  preload("/_next/static/media/5c9b804ec7dd51d9-s.p.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
     <html lang="en" className={epilogue.variable}>
       <head>
         {/* Google Tag Manager */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-        />
+        {/* GTM is loaded after the page has loaded and gone idle, so its
+            ~1 s of main-thread work no longer delays the first render. The
+            gtm.js event is queued first, as in Google's standard snippet. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function(){
+  function loadGtm(){
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';
+    document.head.appendChild(s);
+  }
+  function schedule(){
+    if ('requestIdleCallback' in window) { requestIdleCallback(loadGtm, { timeout: 3000 }); }
+    else { setTimeout(loadGtm, 1500); }
+  }
+  if (document.readyState === 'complete') { schedule(); }
+  else { window.addEventListener('load', schedule, { once: true }); }
+})();`,
           }}
         />
         <script

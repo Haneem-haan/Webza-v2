@@ -11,11 +11,11 @@ const description =
   "Contact Webza Infotech, a remote-first team based in Kerala, India. Email, phone and a project inquiry form for branding, websites, digital marketing, AI automation, custom software and mobile apps.";
 
 export const metadata: Metadata = {
-  title: "Contact Webza — Digital Marketing & Web Agency in Kerala",
+  title: "Contact Us — Digital Marketing & Web Agency in Kerala",
   description,
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
-    title: "Contact Webza — Digital Marketing & Web Agency in Kerala | Webza",
+    title: "Contact Us — Digital Marketing & Web Agency in Kerala | Webza Infotech",
     description,
     url: `${SITE_URL}/contact`,
   },

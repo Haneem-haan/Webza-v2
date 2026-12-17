@@ -18,7 +18,7 @@ export default function AboutManifesto() {
 
           <div className={styles.manifestoRight}>
             <p className={styles.manifestoLeadParagraph}>
-              Webza was founded on an unapologetic belief:{" "}
+              Webza Infotech was founded on an unapologetic belief:{" "}
               <strong>
                 the digital world is drowning in generic, lifeless templates.
               </strong>{" "}

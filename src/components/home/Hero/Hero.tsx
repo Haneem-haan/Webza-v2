@@ -135,7 +135,8 @@ export default function Hero() {
             loop
             playsInline
             preload="none"
-            aria-label="Webza showcase animation"
+            aria-hidden="true"
+            tabIndex={-1}
           />
         </div>
 

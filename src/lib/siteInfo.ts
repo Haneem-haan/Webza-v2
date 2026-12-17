@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
  */
 
 export const STUDIO = {
-  name: "Webza",
+  name: "Webza Infotech",
   tagline: "Complete Digital Growth Partner",
   summary:
     "Remote-first complete digital growth partner based in Kerala, India: branding & creative design, website development, digital marketing, AI automation, custom software and mobile apps, all under one roof.",
@@ -193,6 +193,12 @@ export const KEY_PAGES = [
     name: "Selected Work",
     description:
       "Filterable portfolio and case studies across branding, websites, e-commerce and digital products.",
+  },
+  {
+    path: "/digital-marketing-agency-kochi",
+    name: "Digital Marketing Agency in Kochi",
+    description:
+      "SEO, Google Maps ranking, Instagram and Meta ads, websites and branding for businesses in Kochi and Ernakulam.",
   },
   {
     path: "/blog",

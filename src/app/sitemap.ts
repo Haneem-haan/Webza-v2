@@ -62,6 +62,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  const localRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/digital-marketing-agency-kochi`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+  ];
+
   const blogRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...BLOG_POSTS.map((post) => ({
@@ -79,5 +88,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...projectRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...localRoutes, ...blogRoutes, ...projectRoutes];
 }

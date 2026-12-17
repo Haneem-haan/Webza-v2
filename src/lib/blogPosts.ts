@@ -12,7 +12,7 @@ export interface BlogFaq {
 export interface BlogPost {
   slug: string;
   title: string;
-  /** <title> without the "| Webza" suffix. */
+  /** <title> without the "| Webza Infotech" suffix. */
   seoTitle: string;
   description: string;
   excerpt: string;

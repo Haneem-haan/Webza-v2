@@ -1,0 +1,10 @@
+# Hostinger's CDN serves /public directly (Next.js headers() is bypassed).
+# Files here are never overwritten in place (new name for a new version),
+# so browsers may cache them for a year.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 year"
+</IfModule>

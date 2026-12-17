@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Digital Marketing, Web & Branding Services in Kerala | Webza",
+    title: "Digital Marketing, Web & Branding Services in Kerala | Webza Infotech",
     description,
     url: PAGE_URL,
   },

@@ -17,7 +17,7 @@ export interface ServiceFaq {
 
 export interface ServicePageContent {
   slug: string;
-  /** <title> without the "| Webza" suffix. */
+  /** <title> without the "| Webza Infotech" suffix. */
   seoTitle: string;
   metaDescription: string;
   /** Visible H1, carries the main keyword. */

@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   if (!data) {
     return {
-      title: "Project Not Found | Webza",
+      title: "Project Not Found | Webza Infotech",
     };
   }
 
@@ -42,14 +42,14 @@ export async function generateMetadata({
       alternates: { canonical: `${SITE_URL}/work/${caseStudy.slug}` },
       openGraph: {
         type: "article",
-        title: `${caseStudy.client} — Case Study | Webza`,
+        title: `${caseStudy.client} — Case Study | Webza Infotech`,
         description,
         url: `${SITE_URL}/work/${caseStudy.slug}`,
         images: [{ url: image, width: 1440, height: 900, alt: caseStudy.cover.alt }],
       },
       twitter: {
         card: "summary_large_image",
-        title: `${caseStudy.client} — Case Study | Webza`,
+        title: `${caseStudy.client} — Case Study | Webza Infotech`,
         description,
         images: [image],
       },
@@ -65,7 +65,7 @@ export async function generateMetadata({
       canonical: `${SITE_URL}/work/${project.slug}`,
     },
     openGraph: {
-      title: `${project.title} — Case Study | Webza`,
+      title: `${project.title} — Case Study | Webza Infotech`,
       description:
         project.description ||
         `Explore the ${project.title} design and development case study by Webza.`,
@@ -191,7 +191,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
     ...(project.year ? { dateCreated: project.year } : {}),
     creator: {
       "@type": "Organization",
-      name: "Webza",
+      name: "Webza Infotech",
       url: SITE_URL,
     },
     ...(safeLiveUrl ? { sameAs: safeLiveUrl } : {}),

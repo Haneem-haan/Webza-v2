@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: page.metaDescription,
     alternates: { canonical: url },
     openGraph: {
-      title: `${page.seoTitle} | Webza`,
+      title: `${page.seoTitle} | Webza Infotech`,
       description: page.metaDescription,
       url,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${page.seoTitle} | Webza`,
+      title: `${page.seoTitle} | Webza Infotech`,
       description: page.metaDescription,
     },
   };

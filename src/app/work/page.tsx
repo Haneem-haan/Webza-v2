@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/work`,
   },
   openGraph: {
-    title: "Our Work — Websites & Digital Marketing for Kerala Brands | Webza",
+    title: "Our Work — Websites & Digital Marketing for Kerala Brands | Webza Infotech",
     description:
       "Websites, branding and digital marketing case studies from Webza, a Kerala agency: real projects for real estate, spice, restaurant and wellness brands.",
     url: `${SITE_URL}/work`,
