@@ -12,6 +12,7 @@ import {
 } from "react";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 import styles from "./ContactModal.module.scss";
 
 const ContactModalContext = createContext<(() => void) | null>(null);
@@ -86,18 +87,20 @@ export default function ContactModalProvider({
     []
   );
 
-  const submitInquiry = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const company = String(formData.get("company") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const phone = String(formData.get("phone") ?? "").trim();
-    const subject = encodeURIComponent(`Project inquiry from ${company}`);
-    const body = encodeURIComponent(
-      `Company Name: ${company}\nEmail: ${email}\nPhone Number: ${phone}`
-    );
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  const submitInquiry = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSending) return;
+    setIsSending(true);
+    setSendError("");
+    const error = await submitEnquiry(event.currentTarget, "start-project");
+    setIsSending(false);
+    if (error) {
+      setSendError(error);
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -165,14 +168,27 @@ export default function ContactModalProvider({
                     required
                   />
                 </label>
-                <button className={styles.submitButton} type="submit">
-                  Send inquiry{" "}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+                />
+                {sendError && (
+                  <p className={styles.formNote} role="alert">
+                    {sendError}
+                  </p>
+                )}
+                <button className={styles.submitButton} type="submit" disabled={isSending}>
+                  {isSending ? "Sending…" : "Send inquiry"}{" "}
                   <span className={styles.submitArrow} aria-hidden="true">
                     <ArrowUpRight size={14} strokeWidth={2} />
                   </span>
                 </button>
                 <p className={styles.formNote}>
-                  Your email app will open with these details ready to send.
+                  We&apos;ll get back to you within one working day.
                 </p>
               </form>
             </>
@@ -183,9 +199,9 @@ export default function ContactModalProvider({
               </span>
               <h2 id="contact-modal-title">Thanks for reaching out.</h2>
               <p>
-                Your email app should open with your inquiry details. Send the
-                message there to complete your request. If it didn&apos;t open,
-                email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                We&apos;ve received your enquiry and will get back to you within
+                one working day. For anything urgent, email us at{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
               <button
                 type="button"
