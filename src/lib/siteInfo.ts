@@ -30,6 +30,7 @@ export const STUDIO = {
 export const SOCIAL_PROFILES = {
   instagram: "https://www.instagram.com/webza_infotech/",
   facebook: "https://www.facebook.com/profile.php?id=61564452133279",
+  linkedin: "https://www.linkedin.com/company/webza-infotech/",
   googleBusiness: "https://www.google.com/search?kgmid=/g/11w8fx4wkc",
 } as const;
 

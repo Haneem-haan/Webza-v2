@@ -7,6 +7,7 @@ import {
   ArrowUp,
   FacebookIcon,
   InstagramIcon,
+  LinkedinIcon,
   WhatsappIcon,
 } from "@/components/ui/Icons";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -100,6 +101,15 @@ export default function Footer() {
                 aria-label="Follow Webza on Facebook"
               >
                 <FacebookIcon size={15} />
+              </a>
+
+              <a
+                href={SOCIAL_PROFILES.linkedin}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="Follow Webza Infotech on LinkedIn"
+              >
+                <LinkedinIcon size={15} />
               </a>
 
               <a
