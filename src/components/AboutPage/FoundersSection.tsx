@@ -41,7 +41,7 @@ export const founders: Founder[] = [
     ],
     photoUrl: "/images/team/haneem-portrait.webp",
     socials: {
-      linkedin: "https://www.linkedin.com/in/haneem",
+      linkedin: "https://www.linkedin.com/in/haneem-rahman-ks-84652b248/",
       github: "https://github.com",
       twitter: "https://x.com",
       email: "mailto:haneem@webza.in",
@@ -61,7 +61,7 @@ export const founders: Founder[] = [
     ],
     photoUrl: "/images/team/fazih.webp",
     socials: {
-      linkedin: "https://www.linkedin.com/in/fazih",
+      linkedin: "https://www.linkedin.com/in/muhammed-fazih-b8835b243/",
       twitter: "https://x.com",
       email: "mailto:fazih@webza.in",
     },
@@ -80,7 +80,7 @@ export const founders: Founder[] = [
     ],
     photoUrl: "/images/team/sarin.webp",
     socials: {
-      linkedin: "https://www.linkedin.com/in/sarin",
+      linkedin: "https://www.linkedin.com/in/sarin-joseph-san-184173a6/",
       twitter: "https://x.com",
       email: "mailto:sarin@webza.in",
     },

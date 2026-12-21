@@ -79,22 +79,6 @@ html {
   font-family: var(--font-epilogue, "Epilogue"), "Epilogue", sans-serif;
 
   scroll-behavior: auto;
-  scroll-snap-type: y proximity;
-}
-
-#main-content > section,
-#main-content > footer,
-#main-content #about,
-#main-content #process {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-}
-
-/* The first section of every page sits below the (non-fixed) navbar. Never
-   snap to it, or the page jumps down on load and hides the navbar. */
-#main-content > #home,
-#main-content > section:first-of-type {
-  scroll-snap-align: none;
 }
 
 /* "Home" / logo links target #home: land at the very top so the navbar
@@ -314,20 +298,8 @@ select {
 }
 
 @media (max-width: 767px) {
-  html {
-    scroll-snap-type: none;
-  }
-
   .page {
     min-height: 0;
-  }
-
-  #main-content > section,
-  #main-content > footer,
-  #main-content #about,
-  #main-content #process {
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
   }
 }
 

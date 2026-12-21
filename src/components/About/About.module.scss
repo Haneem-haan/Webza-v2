@@ -7,10 +7,9 @@
 .about {
   position: relative;
   width: 100%;
-  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 40px $padding-desktop 130px;
+  padding: 110px $padding-desktop 110px;
   background: transparent;
   color: $color-text;
   overflow: hidden;
@@ -378,7 +377,6 @@
 
 @media (max-width: 1024px) {
   .about {
-    min-height: 100svh;
     padding: 70px $padding-tablet 100px;
   }
 
