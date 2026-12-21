@@ -128,7 +128,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: STUDIO.name,
-      alternateName: ["Webza", "Webza Studio"],
+      alternateName: ["Webza", "Webza Infotech Kerala"],
       description: STUDIO.summary,
       url: SITE_URL,
       logo: {
@@ -187,6 +187,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: STUDIO.name,
+      alternateName: ["Webza", "webzainfotech.in"],
       publisher: { "@id": ORG_ID },
       inLanguage: "en",
     },
