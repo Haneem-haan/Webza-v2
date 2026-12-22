@@ -97,7 +97,7 @@ export default function Services() {
             </div>
 
             <h2 id="services-title" className={styles.revealHeading}>
-              Complete digital solutions,
+              Complete digital solutions,{" "}
               <br />
               <span className={styles.headingSoft}>
                 from brand to growth<span className={styles.accent}>.</span>

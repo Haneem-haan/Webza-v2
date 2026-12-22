@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 110px $padding-desktop 110px;
+  padding: clamp(64px, 6vw, 96px) max($padding-desktop, calc((100% - #{$content-max}) / 2));
 
   background: #000;
   color: $color-text;
@@ -243,7 +243,7 @@
 ===================================================== */
 
 .introHeading h2 {
-  max-width: 700px;
+  max-width: 900px;
 
   margin: 22px 0 0;
 
@@ -251,7 +251,7 @@
 
   font-family: var(--font-body), sans-serif;
 
-  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  font-size: clamp(2.5rem, 3.5vw, 3.7rem);
 
   font-weight: 300;
 

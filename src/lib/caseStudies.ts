@@ -26,6 +26,10 @@ const SUKHA = "sukha-soothika";
 const HONEST = "honest-properties";
 const LAL = "lalfresh";
 const ARABIAN = "arabian-palace";
+const JIHRD = "jihrd";
+const PRIME = "prime-properties";
+const PRINT = "printstore";
+const KAD = "kad-solution";
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
   /* ---------------------------------------------------------------- */
@@ -489,6 +493,368 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         question: "How do visitors book the venue?",
         answer:
           "Every page leads to a booking enquiry by phone, email or the contact form, so planning a visit takes only a moment.",
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: JIHRD,
+    client: "JIHRD",
+    subtitle: "One clear website for a workforce company that hires across borders.",
+    summary:
+      "Website for Jobin International Human Resources Development, the HR arm of the JIC Group, covering recruitment, HR outsourcing, compliance and facility management.",
+    industry: "HR & Recruitment",
+    location: "Changanacherry, Kerala",
+    services: ["website-development"],
+    deliverables: [
+      "Website design & development",
+      "Service structure & page flow",
+      "Employer & candidate enquiry form",
+      "Responsive layouts for every screen",
+    ],
+    year: "2026",
+    status: "Live",
+    liveUrl: "https://jihrd.in/",
+    accent: "#6d2583",
+    accentInk: "#ffffff",
+    cover: shot(JIHRD, "desktop-0", "JIHRD homepage with the headline Empowering People, Powering Progress"),
+    heroPhone: shot(JIHRD, "mobile-0", "JIHRD homepage on a phone", "mobile"),
+    intro:
+      "JIHRD supplies and manages people for companies across the Gulf, the United Kingdom and India. It speaks to two very different visitors: an employer who needs a team, and a professional looking for work overseas. The website had to make sense to both.",
+    chapters: [
+      {
+        eyebrow: "The challenge",
+        title: "Many services, two audiences, one front door.",
+        body: [
+          "Recruitment, payroll, labour compliance, transport, facility management: the company does a lot, and a long list can easily confuse a first-time visitor.",
+          "The site needed to explain who JIHRD is and show its scale before asking anyone to get in touch.",
+        ],
+        blocks: [
+          { type: "wide", visual: shot(JIHRD, "desktop-2", "About section with core staff, employees deployed and working hours") },
+        ],
+      },
+      {
+        eyebrow: "The approach",
+        title: "Four service groups instead of a long list.",
+        body: [
+          "Everything the company offers sits in four plain groups: HR and administration, government relations, facility management, and transport and field operations.",
+          "A confident purple, large type and real team photography carry the brand from the first screen to the last.",
+        ],
+        blocks: [
+          {
+            type: "pair",
+            visuals: [
+              shot(JIHRD, "desktop-3", "Four workforce service groups shown as cards"),
+              shot(JIHRD, "desktop-5", "Reasons global businesses choose JIHRD, beside a world map"),
+            ],
+          },
+        ],
+      },
+      {
+        eyebrow: "On the phone",
+        title: "The same story, one thumb-scroll long.",
+        body: [
+          "On a phone, the numbers and services stack into short, readable cards, so the page stays easy to follow on a small screen.",
+        ],
+        blocks: [
+          {
+            type: "phones",
+            visuals: [
+              shot(JIHRD, "mobile-0", "Mobile homepage hero", "mobile"),
+              shot(JIHRD, "mobile-2", "Mobile company numbers", "mobile"),
+              shot(JIHRD, "mobile-4", "Mobile workforce solutions section", "mobile"),
+            ],
+          },
+        ],
+      },
+    ],
+    pullQuote: {
+      text: "The right people. At the right time.",
+      source: "From the JIHRD website",
+    },
+    numbers: [
+      { value: "9,000+", label: "Employees deployed" },
+      { value: "130+", label: "Core staff" },
+      { value: "2019", label: "Founded" },
+    ],
+    faqs: [
+      {
+        question: "What did Webza build for JIHRD?",
+        answer:
+          "We designed and developed the company website, including the service structure, company story, enquiry form and responsive layouts.",
+      },
+      {
+        question: "Who is the website for?",
+        answer:
+          "Employers looking for skilled manpower and HR support, and professionals looking for opportunities overseas.",
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: PRIME,
+    client: "Prime Properties",
+    subtitle: "A black and gold home online for Ernakulam real estate.",
+    summary:
+      "Website for Prime Properties, an Ernakulam real estate agency that helps people buy, sell and rent homes, land, offices and warehouses.",
+    industry: "Real Estate",
+    location: "Edappally, Ernakulam",
+    services: ["website-development"],
+    deliverables: [
+      "Website design & development",
+      "Property category showcase",
+      "Service & process pages",
+      "Call and enquiry flow",
+    ],
+    year: "2026",
+    status: "Live",
+    liveUrl: "https://primepropertiesernakulam.com/",
+    accent: "#c9a14a",
+    accentInk: "#14110a",
+    cover: shot(PRIME, "desktop-0", "Prime Properties homepage with the headline Find Your Dream Property in Ernakulam"),
+    heroPhone: shot(PRIME, "mobile-0", "Prime Properties homepage on a phone", "mobile"),
+    intro:
+      "Prime Properties, founded by Antony Jofin, deals in everything from family flats to godowns and commercial buildings. The website brings that range together and gives it a premium look, without hiding the personal service behind it.",
+    chapters: [
+      {
+        eyebrow: "The challenge",
+        title: "One agency, very different buyers.",
+        body: [
+          "A family looking for its first flat and a company looking for a warehouse ask different questions. Both need to feel, quickly, that they have come to the right place.",
+          "The design had to look premium and still feel approachable.",
+        ],
+        blocks: [
+          { type: "wide", visual: shot(PRIME, "desktop-1", "Agency track record and About Prime Properties section") },
+        ],
+      },
+      {
+        eyebrow: "The approach",
+        title: "Trust first, then a clear path to the deal.",
+        body: [
+          "Track record and reasons to choose the agency come early. After that, a four-step process shows what happens from the first requirement to the final registration.",
+          "Services are split by what people are looking for: homes, commercial space, warehouses, land and loan support.",
+        ],
+        blocks: [
+          {
+            type: "pair",
+            visuals: [
+              shot(PRIME, "desktop-3", "Four-step work process from requirement to deal closure"),
+              shot(PRIME, "desktop-4", "Six property services in a clean grid"),
+            ],
+          },
+          { type: "wide", visual: shot(PRIME, "desktop-5", "Property types the agency deals with, from land to apartments") },
+        ],
+      },
+      {
+        eyebrow: "On the phone",
+        title: "Premium on a small screen too.",
+        body: [
+          "The black and gold look carries over to mobile, with the headline and contact buttons on the very first screen.",
+        ],
+        blocks: [
+          {
+            type: "phones",
+            visuals: [
+              shot(PRIME, "mobile-0", "Mobile homepage hero", "mobile"),
+              shot(PRIME, "mobile-1", "Mobile property categories", "mobile"),
+              shot(PRIME, "mobile-5", "Mobile reasons to choose Prime Properties", "mobile"),
+            ],
+          },
+        ],
+      },
+    ],
+    numbers: [
+      { value: "15+", label: "Years of experience" },
+      { value: "350+", label: "Properties sold" },
+      { value: "400+", label: "Satisfied clients" },
+    ],
+    faqs: [
+      {
+        question: "What did Webza build for Prime Properties?",
+        answer:
+          "We designed and developed the agency's website, including its service sections, property categories, work process and contact flow.",
+      },
+      {
+        question: "What kind of properties does the website cover?",
+        answer:
+          "Houses, flats, villas, land, offices, shops, showrooms, godowns and commercial buildings across Ernakulam.",
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: PRINT,
+    client: "Printstore",
+    subtitle: "A bright online storefront for custom printing in Qatar.",
+    summary:
+      "Online store for Printstore Qatar, offering custom mugs, t-shirts, business cards, flyers, brochures and more.",
+    industry: "Printing & E-commerce",
+    location: "Qatar",
+    services: ["website-development"],
+    deliverables: [
+      "Online store design & development",
+      "Product categories & listings",
+      "Quote request form",
+      "Responsive layouts for every screen",
+    ],
+    year: "2026",
+    status: "Live",
+    liveUrl: "https://printstore.qa/",
+    accent: "#ff7a1a",
+    accentInk: "#1a0d02",
+    cover: shot(PRINT, "desktop-0", "Printstore homepage with the headline Bring Your Ideas to Life with Custom Printing"),
+    heroPhone: shot(PRINT, "mobile-0", "Printstore homepage on a phone", "mobile"),
+    intro:
+      "Printstore prints almost anything a business or a family might need, from a single mug to a stack of brochures. The website turns that wide range into a shop that is simple to browse and easy to ask for a quote from.",
+    chapters: [
+      {
+        eyebrow: "The challenge",
+        title: "A big catalogue that still feels simple.",
+        body: [
+          "Some visitors want one personalised gift. Others need stationery for a whole office. The store had to serve both without making either of them search.",
+        ],
+        blocks: [
+          { type: "wide", visual: shot(PRINT, "desktop-1", "Premium product categories with badges, posters and flyers") },
+        ],
+      },
+      {
+        eyebrow: "The approach",
+        title: "Categories up front, colour everywhere.",
+        body: [
+          "Shop categories stay open beside the main banner, so the first click already leads to a product. Bright, print-inspired colour gives the store its energy.",
+          "For custom work, a quote button sits right in the opening screen.",
+        ],
+        blocks: [
+          { type: "wide", visual: shot(PRINT, "desktop-4", "Printing features: offset quality, low minimums and faster delivery") },
+        ],
+      },
+      {
+        eyebrow: "On the phone",
+        title: "A shop that fits in one hand.",
+        body: [
+          "On mobile, the cart, categories and quote button stay within easy reach, and products are shown large enough to judge at a glance.",
+        ],
+        blocks: [
+          {
+            type: "phones",
+            visuals: [
+              shot(PRINT, "mobile-0", "Mobile homepage hero", "mobile"),
+              shot(PRINT, "mobile-2", "Mobile product showcase", "mobile"),
+              shot(PRINT, "mobile-3", "Mobile product range with prices", "mobile"),
+            ],
+          },
+        ],
+      },
+    ],
+    numbers: [
+      { value: "100+", label: "Brands in Qatar" },
+      { value: "8", label: "Shop categories" },
+      { value: "15", label: "Print products to request a quote for" },
+    ],
+    faqs: [
+      {
+        question: "What did Webza build for Printstore?",
+        answer:
+          "We designed and developed the online store, including product categories, listings, the quote request form and responsive layouts.",
+      },
+      {
+        question: "What can customers order?",
+        answer:
+          "Mugs, pillows, t-shirts, puzzles, keychains, nameplates and corporate items, along with business cards, flyers, brochures and other print work.",
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: KAD,
+    client: "KAD Solution",
+    subtitle: "A bold, dark website for a creative agency with a lot to show.",
+    summary:
+      "Website for KAD Solution, a branding and digital marketing agency offering brand identity, websites, SEO and paid advertising.",
+    industry: "Branding & Marketing",
+    location: "India",
+    services: ["website-development"],
+    deliverables: [
+      "Website design & development",
+      "Service & portfolio showcase",
+      "Process and pricing sections",
+      "Responsive layouts for every screen",
+    ],
+    year: "2026",
+    status: "Live",
+    liveUrl: "https://kadsolution.in/",
+    accent: "#109a94",
+    accentInk: "#ffffff",
+    cover: shot(KAD, "desktop-0", "KAD Solution homepage with a crystal award and a bold brand headline"),
+    heroPhone: shot(KAD, "mobile-0", "KAD Solution homepage on a phone", "mobile"),
+    intro:
+      "An agency's own website is its first piece of work a client sees. KAD Solution needed one with enough personality to stand out, and enough structure to explain a full range of branding and marketing services.",
+    chapters: [
+      {
+        eyebrow: "The challenge",
+        title: "Show the creativity without losing the message.",
+        body: [
+          "Creative sites often look striking but leave visitors unsure what is on offer. This one had to do both jobs: make an impression, then explain the services clearly.",
+        ],
+        blocks: [
+          { type: "wide", visual: shot(KAD, "desktop-1", "About section with the KAD team at work and key numbers") },
+        ],
+      },
+      {
+        eyebrow: "The approach",
+        title: "Deep teal, strong type and a clear order.",
+        body: [
+          "A dark stage with teal highlights lets the work and the photography stand out. Large headings lead the eye from services to portfolio to process.",
+          "Each service has its own card and its own next step, so visitors can go straight to what they need.",
+        ],
+        blocks: [
+          {
+            type: "pair",
+            visuals: [
+              shot(KAD, "desktop-2", "Branding and digital services shown as dark cards"),
+              shot(KAD, "desktop-4", "Portfolio grid with logo, website and marketing work"),
+            ],
+          },
+          { type: "wide", visual: shot(KAD, "desktop-7", "Three-step branding and digital growth process") },
+        ],
+      },
+      {
+        eyebrow: "On the phone",
+        title: "Just as bold at 390 pixels.",
+        body: [
+          "The headline, contact button and phone number all sit on the first mobile screen, followed by service cards that are easy to tap.",
+        ],
+        blocks: [
+          {
+            type: "phones",
+            visuals: [
+              shot(KAD, "mobile-0", "Mobile homepage hero", "mobile"),
+              shot(KAD, "mobile-1", "Mobile award and brand numbers", "mobile"),
+              shot(KAD, "mobile-4", "Mobile services section", "mobile"),
+            ],
+          },
+        ],
+      },
+    ],
+    numbers: [
+      { value: "90+", label: "Brands transformed" },
+      { value: "100+", label: "Happy clients" },
+      { value: "4.9", label: "Average client rating" },
+    ],
+    faqs: [
+      {
+        question: "What did Webza build for KAD Solution?",
+        answer:
+          "We designed and developed the agency's website, including its services, portfolio, process and pricing sections.",
+      },
+      {
+        question: "Who is the website for?",
+        answer:
+          "Businesses looking for brand identity, a website, SEO or paid advertising from one team.",
       },
     ],
   },

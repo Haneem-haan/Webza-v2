@@ -138,7 +138,9 @@ export default function About() {
           <div className={`${styles.headingWrap} ${styles.reveal}`}>
             <h2 id="about-title">
               We&apos;re a team of{" "}
-              <span className={styles.highlightWord}>creatives</span>,{" "}
+              <span className={styles.noBreak}>
+                <span className={styles.highlightWord}>creatives</span>,
+              </span>{" "}
               <span className={styles.highlightWord}>designers</span> and{" "}
               <span className={styles.highlightWord}>developers</span> who love
               building meaningful digital experiences.

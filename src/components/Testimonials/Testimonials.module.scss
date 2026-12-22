@@ -11,7 +11,7 @@
   flex-direction: column;
   justify-content: center;
 
-  padding: 110px $padding-desktop 110px;
+  padding: clamp(64px, 6vw, 96px) $padding-desktop;
 
   background: #000;
   color: $color-text;
@@ -28,7 +28,7 @@
 
 .container {
   width: 100%;
-  max-width: $container-max;
+  max-width: $content-max;
 
   margin: 0 auto;
 }
@@ -89,7 +89,7 @@
 
   font-family: "Epilogue", sans-serif;
 
-  font-size: clamp(2.8rem, 4.2vw, 4.8rem);
+  font-size: clamp(2.8rem, 4.2vw, 3.8rem);
   font-weight: 300;
 
   line-height: 1.02;

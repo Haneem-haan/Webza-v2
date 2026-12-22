@@ -129,6 +129,7 @@
 ========================================= */
 
 .talkButton {
+  white-space: nowrap;
   appearance: none;
   min-height: 44px;
 
@@ -260,7 +261,7 @@
   }
 
   .navigation {
-    gap: 24px;
+    gap: clamp(12px, 2vw, 24px);
   }
 
   .navLink {

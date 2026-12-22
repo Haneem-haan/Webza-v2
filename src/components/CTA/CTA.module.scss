@@ -8,7 +8,7 @@
   position: relative;
 
   width: 100%;
-  padding: 48px $padding-desktop 32px;
+  padding: 48px max($padding-desktop, calc((100% - #{$content-max}) / 2)) 32px;
 
   background: #000;
   color: $color-text;

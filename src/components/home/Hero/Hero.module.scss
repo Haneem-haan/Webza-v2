@@ -7,7 +7,8 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: calc(100dvh - 66px);
+  /* Full screen on laptops, capped so large displays do not get empty space. */
+  min-height: min(calc(100dvh - 66px), 860px);
 
   overflow: hidden;
 
@@ -25,7 +26,7 @@
   width: 100%;
   max-width: $container-max;
 
-  min-height: calc(100dvh - 66px);
+  min-height: min(calc(100dvh - 66px), 860px);
 
   margin: 0 auto;
 
@@ -89,7 +90,7 @@
 ===================================================== */
 
 .title {
-  max-width: 600px;
+  max-width: 760px;
 
   font-family: var(--font-epilogue), "Epilogue", sans-serif;
   font-size: clamp(3.2rem, 4vw, 5rem);
@@ -356,11 +357,11 @@ TABLET / IPAD
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .hero {
-    min-height: calc(100dvh - 66px);
+    min-height: min(calc(100dvh - 66px), 700px);
   }
 
   .container {
-    min-height: calc(100dvh - 66px);
+    min-height: min(calc(100dvh - 66px), 700px);
 
     padding: 70px 48px 60px;
 

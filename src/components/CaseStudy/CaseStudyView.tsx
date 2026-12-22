@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
+import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 import { SERVICES } from "@/lib/siteInfo";
 import type { PortfolioLink } from "@/lib/projects";
 import type { CaseStudy, CaseStudyBlock } from "@/types/project";
@@ -186,18 +186,6 @@ export default function CaseStudyView({
                 <li key={item}>{item}</li>
               ))}
             </ul>
-
-            <a
-              href={study.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.liveButton}
-            >
-              <span>Visit {host}</span>
-              <span className={styles.liveIcon} aria-hidden="true">
-                <ArrowUpRight size={14} strokeWidth={2.2} />
-              </span>
-            </a>
           </div>
         </div>
       </section>

@@ -114,7 +114,7 @@ export default function Process() {
         ===================================================== */}
 
         <h2 id="process-title" className={styles.heading}>
-          A simple, proven process
+          A simple, proven process{" "}
           <br />
           that delivers results.
         </h2>

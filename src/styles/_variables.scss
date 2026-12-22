@@ -18,6 +18,8 @@ $color-border-soft: rgba(255, 255, 255, 0.07);
 
 // Layout
 $container-max: 1440px;
+/* Width of the content inside the container. Every section lines up to this. */
+$content-max: 1328px;
 
 $padding-desktop: 56px;
 $padding-tablet: 32px;

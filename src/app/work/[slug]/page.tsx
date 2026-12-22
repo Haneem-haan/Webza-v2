@@ -11,7 +11,6 @@ import CaseStudyView from "@/components/CaseStudy/CaseStudyView";
 import { getPublishedProjectBySlug } from "@/lib/projects";
 import { CASE_STUDIES } from "@/lib/caseStudies";
 import type { CaseStudy } from "@/types/project";
-import { sanitizeExternalHttpUrl } from "@/lib/project-validation";
 import { SITE_URL } from "@/lib/site";
 import styles from "./project.module.scss";
 
@@ -110,7 +109,6 @@ function buildCaseStudyJsonLd(study: CaseStudy) {
         about: {
           "@type": "Organization",
           name: study.client,
-          url: study.liveUrl,
         },
       },
       {
@@ -171,7 +169,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       </ContactModalProvider>
     );
   }
-  const safeLiveUrl = sanitizeExternalHttpUrl(project.liveUrl);
   const galleryImages =
     project.gallery && project.gallery.length > 0
       ? project.gallery
@@ -194,7 +191,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       name: "Webza Infotech",
       url: SITE_URL,
     },
-    ...(safeLiveUrl ? { sameAs: safeLiveUrl } : {}),
   };
 
   return (
@@ -239,22 +235,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               )}
             </div>
 
-            {/* External Live Link button if available */}
-            {safeLiveUrl && (
-              <div className={styles.heroActions}>
-                <a
-                  href={safeLiveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.liveSiteButton}
-                >
-                  <span>Visit Live Project</span>
-                  <span className={styles.buttonIcon}>
-                    <ArrowUpRight size={14} strokeWidth={2.2} />
-                  </span>
-                </a>
-              </div>
-            )}
 
             {/* High-Resolution Hero Visual */}
             <div className={styles.coverFrame}>
@@ -427,17 +407,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     <ArrowLeft size={14} strokeWidth={2} />
                     <span>Back to all works</span>
                   </Link>
-                  {safeLiveUrl && (
-                    <a
-                      href={safeLiveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.liveSiteLink}
-                    >
-                      <span>Visit Live Website</span>
-                      <ArrowUpRight size={13} strokeWidth={2} />
-                    </a>
-                  )}
                 </div>
               </div>
 

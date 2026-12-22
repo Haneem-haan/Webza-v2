@@ -572,7 +572,7 @@ export default function AdminDashboard() {
                       defaultValue={editingProject?.client ?? ""}
                       maxLength={255}
                       name="client"
-                      placeholder="e.g. Thekha Coffee"
+                      placeholder="e.g. Client name"
                     />
                   </label>
                   <label>

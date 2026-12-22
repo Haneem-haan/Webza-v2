@@ -76,23 +76,14 @@ export default function WorkGallery({ initialProjects }: WorkGalleryProps) {
                 className={styles.projectCardLink}
               >
                 <div className={styles.stage} style={stageStyle}>
-                  <div className={styles.browser}>
-                    <span className={styles.browserBar} aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className={styles.browserScreen}>
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} website`}
-                        fill
-                        sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 900px"
-                        className={styles.image}
-                        priority={index < 2}
-                      />
-                    </span>
-                  </div>
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} website shown on a laptop browser and a phone`}
+                    fill
+                    sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 900px"
+                    className={styles.cover}
+                    priority={index < 2}
+                  />
                   <span className={styles.projectNumber}>{number}</span>
                 </div>
 

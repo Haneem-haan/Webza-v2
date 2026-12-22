@@ -12,7 +12,7 @@
   flex-direction: column;
   justify-content: center;
 
-  padding: 110px $padding-desktop 110px;
+  padding: clamp(64px, 6vw, 96px) max($padding-desktop, calc((100% - #{$content-max}) / 2));
 
   background: #000;
   color: $color-text;
@@ -31,7 +31,6 @@
 
   gap: 60px;
 
-  transform: translateX(30px);
 }
 
 .headingGroup {
@@ -84,7 +83,7 @@
 ===================================================== */
 
 .headingGroup h2 {
-  max-width: 700px;
+  max-width: 900px;
 
   margin: 24px 0 0;
 
@@ -92,7 +91,7 @@
 
   font-family: var(--font-body), sans-serif;
 
-  font-size: clamp(2.8rem, 4vw, 4.6rem);
+  font-size: clamp(2.8rem, 4vw, 3.7rem);
 
   font-weight: 300;
 
@@ -149,308 +148,155 @@
 }
 
 /* =====================================================
-   PROJECTS
+   PROJECTS — featured grid
 ===================================================== */
 
 .projectsWrapper {
-  position: relative;
-
-  margin-top: 55px;
+  margin-top: clamp(36px, 4vw, 56px);
 }
 
 .projectStatus {
-  margin: 0;
-  padding: 28px 0;
-  color: rgba(245, 245, 245, 0.55);
-  font-size: 0.9rem;
+  color: $color-text-muted;
+  font-size: 0.95rem;
 }
 
-.projects {
-  display: flex;
-
-  gap: 14px;
-
-  width: 100%;
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  scroll-behavior: smooth;
-
-  scrollbar-width: none;
-
-  padding-bottom: 5px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(18px, 2vw, 28px);
 }
 
-.projects::-webkit-scrollbar {
-  display: none;
-}
-
-/* =====================================================
-   PROJECT CARD
-===================================================== */
-
-.projectCard {
-  position: relative;
-
-  flex: 0 0 calc(25% - 11px);
-
-  min-width: 0;
-
+.card {
   opacity: 0;
-
-  transform: translateY(35px) scale(0.98);
-
+  transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.8s ease var(--delay),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+    opacity 0.8s ease var(--delay, 0ms),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
 }
 
-.work.isVisible .projectCard {
+.work.isVisible .card {
   opacity: 1;
-
-  transform: translateY(0) scale(1);
+  transform: none;
 }
 
-/* =====================================================
-   PROJECT LINK
-===================================================== */
+.featured {
+  grid-column: 1 / -1;
+}
 
-.projectLink {
+.cardLink {
   display: block;
-
-  width: 100%;
-
   color: inherit;
-
   text-decoration: none;
+  outline: none;
 }
 
-/* =====================================================
-   IMAGE
-===================================================== */
-
-.imageWrapper {
+.media {
   position: relative;
-
-  width: 100%;
-
-  aspect-ratio: 0.88;
-
   overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  border-radius: 15px;
-
-  background: #111;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: #0a0a0a;
+  isolation: isolate;
 }
 
-.imageWrapper img {
-  width: 100%;
-  height: 100%;
+.featured .media {
+  aspect-ratio: 16 / 8.4;
+}
 
-  display: block;
-
+.media img {
   object-fit: cover;
-
-  filter: grayscale(15%);
-
-  transform: scale(1.01);
-
-  transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.6s ease;
+  object-position: center top;
+  transform: scale(1.001);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* =====================================================
-   OVERLAY
-===================================================== */
-
-.overlay {
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.25) 50%,
-      rgba(0, 0, 0, 0.05) 100%
-    );
-
-  transition: opacity 0.5s ease;
+.cardLink:hover .media img,
+.cardLink:focus-visible .media img {
+  transform: scale(1.035);
 }
 
-/* =====================================================
-   PROJECT INFO
-===================================================== */
-
-.projectInfo {
-  position: absolute;
-
-  left: 22px;
-  right: 22px;
-  bottom: 22px;
-
-  z-index: 2;
+.cardLink:focus-visible .media {
+  outline: 2px solid $color-accent;
+  outline-offset: 4px;
 }
 
-.projectInfo h3 {
-  margin: 0;
-
-  color: #f5f5f5;
-
-  font-family: var(--font-body), sans-serif;
-
-  font-size: 1.35rem;
-
-  font-weight: 300;
-
-  line-height: 1.1;
-
-  letter-spacing: -0.025em;
-}
-
-.projectInfo p {
-  margin: 8px 0 0;
-
-  color: rgba(245, 245, 245, 0.65);
-
-  font-family: var(--font-body), sans-serif;
-
-  font-size: 0.62rem;
-
-  font-weight: 400;
-
-  line-height: 1.4;
-}
-
-/* =====================================================
-   PROJECT ARROW
-===================================================== */
-
-.projectArrow {
-  position: absolute;
-
-  top: 20px;
-  right: 20px;
-
-  z-index: 3;
-
-  width: 36px;
-  height: 36px;
-
+.meta {
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(10, 10, 10, 0.55);
-  backdrop-filter: blur(8px);
-
-  border-radius: 50%;
-
-  color: #fff;
-
-  opacity: 0;
-
-  transform: translate(6px, -6px) scale(0.9);
-
-  transition:
-    opacity 0.35s ease,
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-/* =====================================================
-   CARD HOVER
-===================================================== */
-
-.projectCard:hover .imageWrapper img {
-  transform: scale(1.07);
-
-  filter: grayscale(0%);
-}
-
-.projectCard:hover .overlay {
-  opacity: 0.88;
-}
-
-.projectCard:hover .projectArrow {
-  opacity: 1;
-
-  transform: translate(0, 0) scale(1);
-
-  border-color: $color-accent;
-
-  color: $color-accent;
-  background: rgba(10, 10, 10, 0.85);
-}
-
-/* =====================================================
-   CONTROLS
-===================================================== */
-
-.controls {
-  display: flex;
-
-  justify-content: flex-end;
-
-  gap: 8px;
-
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
   margin-top: 18px;
 }
 
-.controls button {
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
-
-  border-radius: 50%;
-
-  background: transparent;
-
+.metaText h3 {
+  margin: 0;
   color: #f5f5f5;
-
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &:hover {
-    border-color: $color-accent;
-    color: $color-accent;
-    background: rgba(255, 210, 31, 0.08);
-    transform: scale(1.05);
-  }
+  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.controls button:hover {
-  border-color: $color-accent;
+.featured .metaText h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+}
 
+.metaText p {
+  margin: 6px 0 0;
+  color: rgba(245, 245, 245, 0.55);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tags span {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: rgba(245, 245, 245, 0.75);
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: #f5f5f5;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardLink:hover .arrow {
   background: $color-accent;
-
+  border-color: $color-accent;
   color: #000;
-
-  transform: translateY(-2px);
+  transform: rotate(45deg);
 }
 
 /* =====================================================
-   LARGE DESKTOP
+   RESPONSIVE
 ===================================================== */
 
 @media (max-width: 1400px) {
@@ -458,63 +304,31 @@
     padding-left: $padding-tablet;
     padding-right: $padding-tablet;
   }
-
-  .header {
-    transform: translateX(20px);
-  }
-
-  .projectCard {
-    flex-basis: calc(25% - 11px);
-  }
 }
 
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (min-width: 768px) and (max-width: 1024px) {
-  .work {
-    padding: 90px 48px 100px;
-  }
-
-  .header {
-    transform: translateX(20px);
-  }
-
+@media (min-width: 768px) and (max-width: 1100px) {
   .headingGroup h2 {
     font-size: clamp(2.4rem, 5vw, 3.5rem);
   }
 
-  .projectCard {
-    flex-basis: calc(50% - 7px);
+  .card:not(.featured) .tags {
+    display: none;
   }
 }
 
-/* =====================================================
-   MOBILE
-===================================================== */
-
 @media (max-width: 767px) {
   .work {
-    min-height: 0;
-    padding: 48px $padding-mobile 52px;
-
-    box-sizing: border-box;
+    padding: 56px $padding-mobile;
   }
 
   .header {
     display: block;
-
-    transform: none;
   }
 
   .headingGroup h2 {
     max-width: 100%;
-
     margin-top: 14px;
-
     font-size: clamp(1.95rem, 8vw, 2.7rem);
-
     line-height: 1.06;
   }
 
@@ -526,89 +340,35 @@
     margin-top: 14px;
   }
 
-  .projectsWrapper {
-    margin-top: 24px;
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .projects {
-    gap: 12px;
-
-    margin-right: -$padding-mobile;
-
-    padding-right: $padding-mobile;
-
-    scroll-snap-type: x mandatory;
+  .media,
+  .featured .media {
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
   }
 
-  .projectCard {
-    flex: 0 0 82%;
-
-    scroll-snap-align: start;
+  .meta {
+    margin-top: 14px;
   }
 
-  .imageWrapper {
-    aspect-ratio: 1.08;
+  .tags {
+    display: none;
   }
 
-  .projectInfo {
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
-  }
-
-  .projectInfo h3 {
-    font-size: 1.2rem;
-  }
-
-  .projectArrow {
-    opacity: 1;
-
-    transform: none;
-  }
-
-  .controls {
-    justify-content: flex-start;
-
-    margin-top: 12px;
+  .arrow {
+    width: 34px;
+    height: 34px;
   }
 }
-
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
-
-@media (max-width: 480px) {
-  .work {
-    padding-top: 42px;
-  }
-
-  .projectCard {
-    flex-basis: 82%;
-  }
-
-  .headingGroup h2 {
-    font-size: 2.1rem;
-  }
-
-  .imageWrapper {
-    border-radius: 13px;
-  }
-}
-
-/* =====================================================
-   REDUCED MOTION
-===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .projectCard {
+  .card {
     opacity: 1;
-
     transform: none;
-
     transition: none;
-  }
-
-  .projects {
-    scroll-behavior: auto;
   }
 }
